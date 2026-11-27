@@ -271,6 +271,7 @@ dependencies = [
  "numpy",
  "pyo3",
  "rayon",
+ "tk-cantera",
  "tk-chemicals",
  "tk-chempy",
  "tk-core",
@@ -288,6 +289,14 @@ dependencies = [
  "pyo3",
  "tk-pyeql",
  "tk-pyutil",
+]
+
+[[package]]
+name = "tk-cantera"
+version = "0.1.0"
+dependencies = [
+ "rayon",
+ "tk-core",
 ]
 
 [[package]]

@@ -20,3 +20,4 @@ tk-fluids = { path = "../crates/tk-fluids" }
 tk-ht = { path = "../crates/tk-ht" }
 tk-thermo = { path = "../crates/tk-thermo" }
 tk-chempy = { path = "../crates/tk-chempy" }
+tk-cantera = { path = "../crates/tk-cantera" }

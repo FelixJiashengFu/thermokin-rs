@@ -1,0 +1,12 @@
+[package]
+name = "tk-cantera"
+description = "Rust re-implementation of Cantera's ideal-gas thermo (NASA7), gas-phase kinetics (elementary, three-body, Lindemann/Troe falloff) and an adiabatic constant-pressure reactor (Cantera: BSD-3-Clause)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "BSD-3-Clause"
+repository.workspace = true
+
+[dependencies]
+tk-core.workspace = true
+rayon.workspace = true
