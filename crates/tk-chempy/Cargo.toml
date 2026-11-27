@@ -1,0 +1,12 @@
+[package]
+name = "tk-chempy"
+description = "Rust kernels for ChemPy-style mass-action kinetics (stiff BDF integration with analytic Jacobian) and aqueous equilibrium speciation (ChemPy: BSD-2-Clause, Björn Dahlgren)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "BSD-2-Clause"
+repository.workspace = true
+
+[dependencies]
+tk-core.workspace = true
+rayon.workspace = true

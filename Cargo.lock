@@ -272,15 +272,25 @@ dependencies = [
  "pyo3",
  "rayon",
  "tk-chemicals",
+ "tk-chempy",
  "tk-core",
  "tk-fluids",
  "tk-ht",
+ "tk-thermo",
 ]
 
 [[package]]
 name = "tk-chemicals"
 version = "0.1.0"
 dependencies = [
+ "tk-core",
+]
+
+[[package]]
+name = "tk-chempy"
+version = "0.1.0"
+dependencies = [
+ "rayon",
  "tk-core",
 ]
 
@@ -301,6 +311,15 @@ version = "0.1.0"
 dependencies = [
  "tk-core",
  "tk-fluids",
+]
+
+[[package]]
+name = "tk-thermo"
+version = "0.1.0"
+dependencies = [
+ "rayon",
+ "tk-chemicals",
+ "tk-core",
 ]
 
 [[package]]

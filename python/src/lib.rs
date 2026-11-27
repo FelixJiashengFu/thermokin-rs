@@ -6,6 +6,8 @@ pub mod util;
 mod chemicals;
 mod fluids;
 mod ht;
+mod thermo;
+mod chempy;
 
 #[pymodule]
 fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
@@ -13,5 +15,7 @@ fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     chemicals::register(m)?;
     fluids::register(m)?;
     ht::register(m)?;
+    thermo::register(m)?;
+    chempy::register(m)?;
     Ok(())
 }
