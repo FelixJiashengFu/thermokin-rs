@@ -1,0 +1,12 @@
+[package]
+name = "tk-coolprop"
+description = "Rust evaluator for CoolProp's multiparameter Helmholtz-energy equations of state (read from CoolProp's fluid JSON): properties at (T, rho), density solver at (T, p), saturation by the Akasaka method (CoolProp: MIT)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "MIT"
+repository.workspace = true
+
+[dependencies]
+tk-core.workspace = true
+serde_json.workspace = true

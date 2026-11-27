@@ -21,3 +21,4 @@ tk-ht = { path = "../crates/tk-ht" }
 tk-thermo = { path = "../crates/tk-thermo" }
 tk-chempy = { path = "../crates/tk-chempy" }
 tk-cantera = { path = "../crates/tk-cantera" }
+tk-coolprop = { path = "../crates/tk-coolprop" }

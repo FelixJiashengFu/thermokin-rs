@@ -63,6 +63,7 @@ pub fn brent<F: FnMut(f64) -> f64>(mut f: F, a: f64, b: f64, xtol: f64, rtol: f6
 pub fn newton_bracketed<F: FnMut(f64) -> (f64, f64)>(mut fdf: F, mut lo: f64, mut hi: f64, x0: f64, xtol: f64, maxiter: usize) -> Result<f64, RootError> {
     let (flo, _) = fdf(lo);
     let (fhi, _) = fdf(hi);
+    if !(flo.is_finite() && fhi.is_finite()) { return Err(RootError::NonFinite); }
     if flo == 0.0 { return Ok(lo); }
     if fhi == 0.0 { return Ok(hi); }
     if flo.signum() == fhi.signum() { return Err(RootError::NotBracketed { fa: flo, fb: fhi }); }
