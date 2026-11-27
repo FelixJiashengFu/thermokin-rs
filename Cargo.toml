@@ -6,7 +6,7 @@ members = ["crates/*", "python", "python-pyeql"]
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.80"
-authors = ["thermokin-rs contributors"]
+authors = ["Fe (@FelixJiashengFu)", "thermokin-rs contributors"]
 repository = "https://github.com/FelixJiashengFu/thermokin-rs"
 
 [workspace.dependencies]

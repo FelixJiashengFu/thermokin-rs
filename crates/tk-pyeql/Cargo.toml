@@ -2,6 +2,7 @@
 name = "tk-pyeql"
 description = "Rust port of pyEQL's activity-correction and equilibrium kernels (Debye-Hückel, Güntelberg, Davies, Pitzer; IAPWS water properties)"
 version.workspace = true
+authors.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 # pyEQL is LGPL-3.0-or-later; this crate is a derived work and keeps that licence.

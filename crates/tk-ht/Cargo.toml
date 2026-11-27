@@ -2,6 +2,7 @@
 name = "tk-ht"
 description = "Rust ports of heat-exchanger effectiveness-NTU, LMTD correction and convection correlations from the `ht` Python library (MIT, Caleb Bell)"
 version.workspace = true
+authors.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license = "MIT"

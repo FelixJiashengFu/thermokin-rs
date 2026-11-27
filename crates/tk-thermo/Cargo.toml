@@ -2,6 +2,7 @@
 name = "tk-thermo"
 description = "Rust ports of the cubic equations of state, PT flash and activity-coefficient models from the `thermo` Python library (MIT, Caleb Bell)"
 version.workspace = true
+authors.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license = "MIT"

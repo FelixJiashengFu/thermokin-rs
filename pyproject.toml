@@ -5,8 +5,16 @@ build-backend = "maturin"
 [project]
 name = "thermokin-rs"
 version = "0.1.0"
+description = "Rust (PyO3) acceleration for Python thermodynamics, kinetics and reaction-engineering libraries"
+readme = "README.md"
+license = "MIT AND BSD-2-Clause AND BSD-3-Clause"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE", "THIRD_PARTY_NOTICES.md", "licenses/*-MIT.txt", "licenses/*-BSD-*.txt"]
+authors = [{ name = "Fe (@FelixJiashengFu)" }]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24"]
+
+[project.urls]
+Repository = "https://github.com/FelixJiashengFu/thermokin-rs"
 
 [tool.maturin]
 manifest-path = "python/Cargo.toml"

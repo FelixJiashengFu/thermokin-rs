@@ -2,6 +2,7 @@
 name = "tk-pyutil"
 description = "Scalar-or-array broadcasting helpers shared by the thermokin-rs Python extension modules"
 version.workspace = true
+authors.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license = "MIT OR Apache-2.0"
