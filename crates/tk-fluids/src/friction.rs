@@ -1,7 +1,7 @@
 //! `fluids.friction` — Darcy friction factor correlations.
 #![allow(non_snake_case)]
 use std::f64::consts::PI;
-use tk_core::special::lambertw0;
+use tk_core::special::lambertw0_exp;
 
 pub const LAMINAR_TRANSITION_PIPE: f64 = 2040.0;
 
@@ -28,27 +28,20 @@ pub fn clamond(Re: f64, eD: f64, fast: bool) -> f64 {
 }
 
 /// Exact Colebrook solution via the Lambert W function (as `fluids.Colebrook`
-/// with `tol=None`); falls back to a Newton solve of the implicit equation if
-/// the closed form overflows.
+/// with `tol=None`).
+///
+/// fluids evaluates `W(c·Re·10^(k·eD·Re))` and then subtracts two terms that
+/// both grow like `eD·Re`; that loses digits as `eD·Re` grows and overflows
+/// past `eD·Re ≈ 2700`, where fluids switches to Clamond's approximation.
+/// Writing `W + ln W = L` with `L = ln(c·Re) + k·eD·Re` (the same variables
+/// Clamond uses) the friction factor is `1.3255 / (ln(c·Re) − ln W)²`: no
+/// cancellation and no overflow, for every input.
 pub fn colebrook(Re: f64, eD: f64) -> f64 {
-    let ed_re = eD * Re;
-    let sub = 0.158_727_639_243_821_55 * 10f64.powf(0.107_677_398_514_051_89 * ed_re) * Re * Re;
-    if sub.is_finite() {
-        let lt = lambertw0(1.151_292_546_497_022_950_546_806_896_454_654_633_998_870_849_609_375 * sub.sqrt());
-        let den = 2.302_585_092_994_045_901_093_613_792_909_309_267_997_741_699_218_75 * ed_re - 18.574 * lt;
-        return 457.280_064_632_943_719_971_081_009_134_650_230_407_714_843_75 / (den * den);
-    }
-    // Implicit form in x = 1/sqrt(fd): x + 2 log10(eD/3.7 + 2.51 x / Re) = 0
-    let mut x = 1.0 / clamond(Re, eD, false).sqrt();
-    for _ in 0..50 {
-        let a = eD * 0.270_270_270_270_270_23 + 2.51 / Re * x;
-        let g = x + 2.0 * a.log10();
-        let dg = 1.0 + 2.0 / std::f64::consts::LN_10 * (2.51 / Re) / a;
-        let dx = g / dg;
-        x -= dx;
-        if dx.abs() < 1e-15 * x.abs() { break; }
-    }
-    1.0 / (x * x)
+    let x1 = eD * Re * 0.123_968_186_335_417_546_016_085_826_165_485_838_269_9;
+    let x2 = Re.ln() - 0.779_397_488_455_681_940_644_113_970_165_377_673_170_5;
+    let (_, lnw) = lambertw0_exp(x1 + x2);
+    let d = x2 - lnw;
+    1.325_474_527_619_599_502_640_416_597_148_504_422_899 / (d * d)
 }
 
 pub fn swamee_jain_1976(Re: f64, eD: f64) -> f64 {

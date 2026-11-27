@@ -1,5 +1,32 @@
 //! Special functions.
 
+/// `(W0(e^L), ln W0(e^L))` without forming `e^L`, so it works for any `L`
+/// (no overflow for huge arguments). Solves `w + ln w = L` with the
+/// Fritsch–Shafer–Crowley iteration (one `ln` per step, fourth order).
+#[allow(non_snake_case)]
+pub fn lambertw0_exp(L: f64) -> (f64, f64) {
+    if !(L >= 1.1) {
+        let w = lambertw0(L.exp());
+        return (w, w.ln());
+    }
+    // Asymptotic start; its relative error is below 4% for L >= 1.1, so two
+    // fourth-order steps reach ~(0.04)^16, far below double precision.
+    let l2 = L.ln();
+    let mut w = L - l2 + l2 / L;
+    let mut lnw = w.ln();
+    for step in 0..2 {
+        let z = L - lnw - w;
+        let w1 = 1.0 + w;
+        let q = 2.0 * w1 * (w1 + 2.0 * z / 3.0);
+        let eps = z / w1 * (q - z) / (q - 2.0 * z);
+        w *= 1.0 + eps;
+        // after the second step |eps| < 1e-5, so ln(1+eps) by series
+        // (truncation error eps^4/4 < 3e-21) saves a logarithm
+        lnw = if step == 0 { w.ln() } else { lnw + eps * (1.0 - eps * (0.5 - eps / 3.0)) };
+    }
+    (w, lnw)
+}
+
 /// Principal branch W0 of the Lambert W function for real `x >= -1/e`.
 /// Halley iteration from a branch-point / asymptotic initial guess; converges
 /// to machine precision (agrees with `scipy.special.lambertw(x).real`).
@@ -8,6 +35,22 @@ pub fn lambertw0(x: f64) -> f64 {
     if x.is_nan() || x < -E_INV { return f64::NAN; }
     if x == 0.0 { return 0.0; }
     if x == f64::INFINITY { return f64::INFINITY; }
+    if x >= 3.0 {
+        // Fritsch–Shafer–Crowley: one ln per step, fourth-order convergence
+        // (two steps from this start reach full double precision)
+        let l1 = x.ln();
+        let l2 = l1.ln();
+        let mut w = l1 - l2 + l2 / l1;
+        for _ in 0..3 {
+            let z = (x / w).ln() - w;
+            let w1 = 1.0 + w;
+            let q = 2.0 * w1 * (w1 + 2.0 * z / 3.0);
+            let eps = z / w1 * (q - z) / (q - 2.0 * z);
+            w *= 1.0 + eps;
+            if eps.abs() < 1e-16 { break; }
+        }
+        return w;
+    }
     let mut w = if x < -0.32 {
         let p = (2.0 * (std::f64::consts::E * x + 1.0)).sqrt();
         -1.0 + p - p * p / 3.0 + 11.0 / 72.0 * p * p * p
@@ -58,6 +101,26 @@ pub fn lambertw_m1(x: f64) -> f64 {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn lambertw0_exp_solves_w_plus_ln_w() {
+        let mut L = 1.1;
+        while L < 1e12 {
+            let (w, lnw) = lambertw0_exp(L);
+            let r = (w + lnw - L).abs();
+            assert!(r <= 4.0 * f64::EPSILON * L, "L={L} resid={r}");
+            assert!((lnw - w.ln()).abs() <= 2.0 * f64::EPSILON * lnw.abs().max(1.0), "L={L}");
+            if L < 700.0 {
+                let w0 = lambertw0(L.exp());
+                assert!((w / w0 - 1.0).abs() < 4e-16, "L={L} {w} {w0}");
+            }
+            L *= 1.07;
+        }
+        for L in [-5.0, 0.0, 0.5, 1.0] {
+            let (w, lnw) = lambertw0_exp(L);
+            assert!((w - lambertw0(f64::exp(L))).abs() < 1e-16 && (lnw - w.ln()).abs() < 1e-15);
+        }
+    }
+
     use super::*;
     #[test]
     fn known_values() {

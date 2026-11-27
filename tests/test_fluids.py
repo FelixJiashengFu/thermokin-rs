@@ -30,9 +30,24 @@ def test_friction(name, flow):
     Re, eD = flow
     tol = 1e-12 if name != "Churchill_1977" else 1e-11
     if name == "Colebrook":
-        tol = 1e-10
+        tol = 1e-13   # fluids' closed form loses digits for eD*Re in ~300-2700, see below
     m = eD > 0 if name in ("Haaland",) else slice(None)
     assert_close(getattr(rf, name)(Re[m], eD[m]), loop(getattr(fluids, name), Re[m], eD[m]), rtol=tol, label=name)
+
+
+def test_colebrook_vs_mpmath(rng):
+    # exact solution of 1/sqrt(f) = -2 log10(eD/3.7 + 2.51/(Re sqrt(f))) in 40-digit arithmetic
+    import mpmath as mp
+    mp.mp.dps = 40
+    Re = 10 ** rng.uniform(np.log10(2100), 9, 300)
+    eD = np.where(rng.random(300) < 0.1, 0.0, 10 ** rng.uniform(-8, -0.5, 300))
+
+    def exact(re, ed):
+        re, ed = mp.mpf(re), mp.mpf(ed)
+        g = lambda x: x + 2 * mp.log10(ed / mp.mpf("3.7") + mp.mpf("2.51") * x / re)
+        return float(1 / mp.findroot(g, mp.mpf(1) / mp.sqrt(mp.mpf(fluids.Clamond(float(re), float(ed))))) ** 2)
+    ref = np.array([exact(r, e) for r, e in zip(Re, eD)])
+    assert_close(rf.Colebrook(Re, eD), ref, rtol=4e-15, label="Colebrook")
 
 
 def test_friction_factor_dispatch(flow, rng):
@@ -99,7 +114,17 @@ def test_isothermal_gas(rng):
     Lc = loop(lambda *a: fluids.isothermal_gas(a[0], a[1], P1=a[2], P2=a[3], D=a[4], m=a[5]), rho, fd, P1, P2, D, m)
     assert_close(rf.isothermal_gas(rho, fd, P1=P1, P2=P2, D=D, m=m), Lc, rtol=1e-9, label="L", min_frac=0.3)
     P2c = loop(lambda *a: fluids.isothermal_gas(a[0], a[1], P1=a[2], L=a[3], D=a[4], m=a[5]), rho, fd, P1, L, D, m)
-    assert_close(rf.isothermal_gas(rho, fd, P1=P1, L=L, D=D, m=m), P2c, rtol=1e-9, label="P2", min_frac=0.3)
+    P2r = rf.isothermal_gas(rho, fd, P1=P1, L=L, D=D, m=m)
+    # fluids solves for P2 through W_-1(arg) with arg = -B P1/m² exp(-(B P1 - C m²)/m²); like
+    # Pcf above, arg goes subnormal for some inputs and fluids' P2 then loses up to ~6 digits.
+    # Compare with fluids where arg is a normal float, and everywhere check that our P2
+    # reproduces m through fluids' own (closed-form) m(P2).
+    C, B = fd * L / D, (np.pi / 4 * D ** 2) ** 2 * rho
+    with np.errstate(all="ignore"):
+        arg_normal = B / m ** 2 * P1 * np.exp(-(B * P1 - C * m ** 2) / m ** 2) > 2.3e-308
+    assert_close(P2r[arg_normal], P2c[arg_normal], rtol=1e-12, label="P2", min_frac=0.3)
+    m_back = loop(lambda *a: fluids.isothermal_gas(a[0], a[1], P1=a[2], P2=a[3], L=a[4], D=a[5]), rho, fd, P1, P2r, L, D)
+    assert_close(m_back, m, rtol=1e-10, label="m(P2)", min_frac=0.3)  # m(P2) amplifies P2 rounding ~10x near P1
     # self-consistency over the full range (incl. long pipes fluids cannot handle):
     m_r = rf.isothermal_gas(rho, fd, P1=P1, P2=P2, L=L, D=D)
     assert np.isfinite(m_r).all()
