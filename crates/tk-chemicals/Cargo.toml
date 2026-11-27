@@ -1,0 +1,11 @@
+[package]
+name = "tk-chemicals"
+description = "Rust ports of hot-path property correlations and the Rachford-Rice / Wilson flash from the `chemicals` Python library (MIT, Caleb Bell)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "MIT"
+repository.workspace = true
+
+[dependencies]
+tk-core.workspace = true

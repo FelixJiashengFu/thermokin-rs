@@ -1,0 +1,10 @@
+[package]
+name = "tk-core"
+description = "Shared numerics for thermokin-rs: root finding, cubic roots, dense LU, Lambert W, stiff BDF ODE solver"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "MIT OR Apache-2.0"
+repository.workspace = true
+
+[dependencies]

@@ -1,0 +1,19 @@
+[package]
+name = "thermokin-py"
+version.workspace = true
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+name = "_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py310"] }
+numpy = "0.30"
+rayon.workspace = true
+tk-core.workspace = true
+tk-chemicals = { path = "../crates/tk-chemicals" }
+tk-fluids = { path = "../crates/tk-fluids" }
+tk-ht = { path = "../crates/tk-ht" }

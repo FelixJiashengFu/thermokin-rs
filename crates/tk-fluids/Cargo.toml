@@ -1,0 +1,11 @@
+[package]
+name = "tk-fluids"
+description = "Rust ports of pipe-friction, drag, terminal-velocity, gas-pipeline and standard-atmosphere routines from the `fluids` Python library (MIT, Caleb Bell)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "MIT"
+repository.workspace = true
+
+[dependencies]
+tk-core.workspace = true

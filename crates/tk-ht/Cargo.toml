@@ -1,0 +1,12 @@
+[package]
+name = "tk-ht"
+description = "Rust ports of heat-exchanger effectiveness-NTU, LMTD correction and convection correlations from the `ht` Python library (MIT, Caleb Bell)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "MIT"
+repository.workspace = true
+
+[dependencies]
+tk-core.workspace = true
+tk-fluids = { path = "../tk-fluids" }
