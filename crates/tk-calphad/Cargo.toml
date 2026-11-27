@@ -1,0 +1,11 @@
+[package]
+name = "tk-calphad"
+description = "Binary CALPHAD phase equilibria (Redlich-Kister substitutional solutions and stoichiometric compounds) by convex hull plus common-tangent Newton refinement, after pycalphad (MIT)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "MIT"
+repository.workspace = true
+
+[dependencies]
+rayon.workspace = true

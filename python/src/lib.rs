@@ -11,6 +11,7 @@ mod thermo;
 mod chempy;
 mod cantera;
 mod coolprop;
+mod calphad;
 
 #[pymodule]
 fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
@@ -22,5 +23,6 @@ fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     chempy::register(m)?;
     cantera::register(m)?;
     coolprop::register(m)?;
+    calphad::register(m)?;
     Ok(())
 }

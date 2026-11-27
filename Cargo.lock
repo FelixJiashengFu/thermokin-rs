@@ -325,6 +325,7 @@ dependencies = [
  "numpy",
  "pyo3",
  "rayon",
+ "tk-calphad",
  "tk-cantera",
  "tk-chemicals",
  "tk-chempy",
@@ -344,6 +345,13 @@ dependencies = [
  "pyo3",
  "tk-pyeql",
  "tk-pyutil",
+]
+
+[[package]]
+name = "tk-calphad"
+version = "0.1.0"
+dependencies = [
+ "rayon",
 ]
 
 [[package]]
