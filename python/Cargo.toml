@@ -14,6 +14,7 @@ pyo3 = { version = "0.30", features = ["extension-module", "abi3-py310"] }
 numpy = "0.30"
 rayon.workspace = true
 tk-core.workspace = true
+tk-pyutil = { path = "../crates/tk-pyutil" }
 tk-chemicals = { path = "../crates/tk-chemicals" }
 tk-fluids = { path = "../crates/tk-fluids" }
 tk-ht = { path = "../crates/tk-ht" }

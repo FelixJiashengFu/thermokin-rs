@@ -3,6 +3,7 @@
 use pyo3::prelude::*;
 
 pub mod util;
+pub use tk_pyutil::bfn;
 mod chemicals;
 mod fluids;
 mod ht;

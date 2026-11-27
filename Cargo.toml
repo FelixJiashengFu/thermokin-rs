@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/*", "python"]
+members = ["crates/*", "python", "python-pyeql"]
 
 [workspace.package]
 version = "0.1.0"

@@ -276,7 +276,18 @@ dependencies = [
  "tk-core",
  "tk-fluids",
  "tk-ht",
+ "tk-pyutil",
  "tk-thermo",
+]
+
+[[package]]
+name = "thermokin-pyeql-py"
+version = "0.1.0"
+dependencies = [
+ "numpy",
+ "pyo3",
+ "tk-pyeql",
+ "tk-pyutil",
 ]
 
 [[package]]
@@ -311,6 +322,19 @@ version = "0.1.0"
 dependencies = [
  "tk-core",
  "tk-fluids",
+]
+
+[[package]]
+name = "tk-pyeql"
+version = "0.1.0"
+
+[[package]]
+name = "tk-pyutil"
+version = "0.1.0"
+dependencies = [
+ "numpy",
+ "pyo3",
+ "rayon",
 ]
 
 [[package]]
