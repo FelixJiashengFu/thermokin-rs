@@ -1,0 +1,141 @@
+{
+ "threads": "1",
+ "cases": [
+  {
+   "lib": "chemicals",
+   "label": "Lee\u2013Kesler vapour pressure",
+   "n": 100000,
+   "n_label": "100k states",
+   "rust": 0.0017846950013336027,
+   "upstream": 0.10105850100080715,
+   "numba": null
+  },
+  {
+   "lib": "chemicals",
+   "label": "COSTALD liquid volume",
+   "n": 100000,
+   "n_label": "100k states",
+   "rust": 0.0024535880002076738,
+   "upstream": 0.1265350789999502,
+   "numba": null
+  },
+  {
+   "lib": "fluids",
+   "label": "Colebrook friction factor",
+   "n": 100000,
+   "n_label": "100k states",
+   "rust": 0.005218442998739192,
+   "upstream": 0.3565336939991539,
+   "numba": 0.002821726000547642
+  },
+  {
+   "lib": "ht",
+   "label": "Gnielinski Nusselt number",
+   "n": 100000,
+   "n_label": "100k states",
+   "rust": 0.002045017001364613,
+   "upstream": 0.06935270600115473,
+   "numba": null
+  },
+  {
+   "lib": "thermo",
+   "label": "PR flash, 8-component natural gas",
+   "n": 200,
+   "n_label": "200 (T, P) states",
+   "rust": 0.005593092000708566,
+   "upstream": 0.3230580960007501,
+   "numba": null
+  },
+  {
+   "lib": "thermo",
+   "label": "Dortmund UNIFAC \u03b3, 3 components",
+   "n": 5000,
+   "n_label": "5k compositions",
+   "rust": 0.004656888000681647,
+   "upstream": 0.24515097200128366,
+   "numba": null
+  },
+  {
+   "lib": "ChemPy",
+   "label": "carbonate speciation (EqSystem.root)",
+   "n": 40,
+   "n_label": "40 titration points",
+   "rust": 0.000508785999045358,
+   "upstream": 0.33925168799942185,
+   "numba": null
+  },
+  {
+   "lib": "ChemPy",
+   "label": "Fenton kinetics, stiff ODE to t = 1000 s",
+   "n": 8,
+   "n_label": "8 rate-constant sets",
+   "rust": 0.010533132999626105,
+   "upstream": 1.043197492001127,
+   "numba": null
+  },
+  {
+   "lib": "pyEQL",
+   "label": "Pitzer activity coefficient",
+   "n": 2000,
+   "n_label": "2k solutions",
+   "rust": 0.000981364000836038,
+   "upstream": 3.2981436809986917,
+   "numba": null
+  },
+  {
+   "lib": "Cantera",
+   "label": "GRI-Mech 3.0 net production rates",
+   "n": 2000,
+   "n_label": "2k (T, P, Y) states",
+   "rust": 0.02118817199880141,
+   "upstream": 0.022074735999922268,
+   "numba": null
+  },
+  {
+   "lib": "Cantera",
+   "label": "H\u2082/O\u2082 ignition, const-P reactor to 1 ms",
+   "n": 8,
+   "n_label": "8 initial temperatures",
+   "rust": 0.039625695999347954,
+   "upstream": 0.045752546000585426,
+   "numba": null
+  },
+  {
+   "lib": "CoolProp",
+   "label": "Water h(T, p), single phase",
+   "n": 5000,
+   "n_label": "5k states",
+   "rust": 0.019143131999953766,
+   "upstream": 0.062421279999398394,
+   "numba": null
+  },
+  {
+   "lib": "CoolProp",
+   "label": "Water T(p, h) flash, liquid/vapour/two-phase",
+   "n": 5000,
+   "n_label": "5k states",
+   "rust": 0.03733871300028113,
+   "upstream": 0.2107657990000007,
+   "numba": null
+  },
+  {
+   "lib": "CoolProp",
+   "label": "R134a saturation p(T)",
+   "n": 5000,
+   "n_label": "5k temperatures",
+   "rust": 0.005771334001110517,
+   "upstream": 0.0030740399997739587,
+   "numba": null
+  },
+  {
+   "lib": "pycalphad",
+   "label": "Al\u2013Zn equilibria (liquid, fcc, hcp)",
+   "n": 540,
+   "n_label": "12 T \u00d7 45 x grid",
+   "rust": 0.0008618760002718773,
+   "upstream": 0.3531676870006777,
+   "numba": null
+  }
+ ],
+ "rounds": 3
+}
