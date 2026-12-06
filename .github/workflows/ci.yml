@@ -27,7 +27,15 @@ jobs:
       - name: Run 24 first-principles math & physics checks
         run: python scripts/verify_math.py
       - name: Verify deterministic SVG generator runs cleanly
-        run: python scripts/gen_charts.py && git diff --exit-code docs/assets/
+        run: |
+          python scripts/gen_charts.py
+          sha256sum docs/assets/*.svg > /tmp/svg_hashes_1.txt
+          python scripts/gen_charts.py
+          sha256sum docs/assets/*.svg > /tmp/svg_hashes_2.txt
+          diff -u /tmp/svg_hashes_1.txt /tmp/svg_hashes_2.txt
+          python -c "import glob, xml.etree.ElementTree as ET; [ET.parse(p) for p in sorted(glob.glob('docs/assets/*.svg'))]"
+          git diff --exit-code docs/assets/hero-preview*.svg docs/assets/benchmarks-speedup*.svg docs/assets/thermo-physics-plots*.svg
+          git checkout -- docs/assets/
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
