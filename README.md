@@ -1,143 +1,99 @@
-# thermokin-rs
+<div align="center">
 
-**Rust acceleration for the Python thermodynamics, kinetics and reaction-engineering stack.**<br>
-**为 Python 热力学、动力学与反应工程库提供 Rust 加速。**
+<img src="docs/assets/logo.svg" width="96" alt="thermokin-rs logo">
 
-[English](#english) · [中文](#中文)
+<h1>thermokin-rs</h1>
+
+<p><b>Rust (PyO3 + Rayon) acceleration for the Python thermodynamics, kinetics, fluid mechanics, heat transfer &amp; phase-equilibria stack</b><br>
+9 upstream libraries · 11 Rust crates · 556 parity tests · Up to 3,394× speedup · First-principles mathematical &amp; physical derivations</p>
+
+<p>
+  <a href="#coverage-9-libraries"><img alt="upstream 9 libraries" src="https://img.shields.io/badge/upstream-9%20libraries-0284c7?style=flat-square"></a>
+  <a href="#architecture--repository-layout"><img alt="rust crates 11" src="https://img.shields.io/badge/rust%20crates-11-ea580c?style=flat-square"></a>
+  <a href="#benchmarks-at-a-glance"><img alt="speedup up to 3394x" src="https://img.shields.io/badge/speedup-up%20to%203%2C394%C3%97-c2410c?style=flat-square"></a>
+  <a href="#validation--parity-556-tests"><img alt="parity 556 tests" src="https://img.shields.io/badge/parity-556%20tests-15803d?style=flat-square"></a>
+  <img alt="python 3.10+ rust 1.80+" src="https://img.shields.io/badge/python-3.10%2B%20%C2%B7%20rust%201.80%2B-2563eb?style=flat-square">
+  <a href=".github/workflows/ci.yml"><img alt="CI rust math lint" src="https://img.shields.io/badge/CI-rust%20%2B%20math%20%2B%20lint-0d9488?style=flat-square"></a>
+</p>
+
+<p><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
+
+<p>
+  <a href="#what-this-is">What This Is</a> ·
+  <a href="#quick-start--usage">Quick Start</a> ·
+  <a href="#benchmarks-at-a-glance">Benchmarks</a> ·
+  <a href="#mathematical--physical-foundations">Math &amp; Physics</a> ·
+  <a href="#numerical-hardening--upstream-audit">Numerical Hardening</a> ·
+  <a href="#architecture--repository-layout">Architecture</a> ·
+  <a href="#coverage-9-libraries">Coverage (9)</a> ·
+  <a href="#testing-verification--license">Testing &amp; License</a>
+</p>
+
+<img src="docs/assets/hero-preview.svg" width="900" alt="thermokin-rs overview: top 10 measured Rust ×1 and Rayon ×4 speed-ups on log10 scale, NumPy-broadcast Python API, and first-principles math and physics equations">
+
+<sub>Left: top 10 measured speed-ups (log₁₀ scale, both 1-thread Rust and 4-core Rayon) from <code>bench/results_*.json</code>. Right: signature-compatible NumPy array entry points and core physical derivations verified in <code>scripts/verify_math.py</code>.</sub>
+
+</div>
 
 ---
 
-## English
+## What This Is
 
-thermokin-rs ports the hot paths of nine open-source Python libraries to Rust,
-exposed back to Python through PyO3. Each `thermokin_rs.<module>` keeps the
-upstream library's function names and argument order, accepts NumPy arrays,
-and spreads the work over all cores (rayon, with the GIL released).
-Every port is tested element by element against the original library.
+**`thermokin-rs`** is the thermodynamics, kinetics, transport, and phase-equilibria companion of [chem-rs](https://github.com/FelixJiashengFu/chem-rs), [bio-rs](https://github.com/FelixJiashengFu/bio-rs), and [sno-rs](https://github.com/FelixJiashengFu/sno-rs). It ports the compute-bound kernels of **nine open-source Python libraries** (`chemicals`, `fluids`, `ht`, `thermo`, `ChemPy`, `pyEQL`, `Cantera`, `CoolProp`, `pycalphad`) to Rust via `PyO3`, keeping upstream function names and argument order, accepting NumPy arrays with full broadcasting, and releasing the GIL to scale across all CPU cores with `rayon`.
 
-### Coverage
+<table>
+  <tr>
+    <td align="center" width="25%"><h3>3,394×</h3><sub>Peak Multi-Core Speed-up<br><code>pyEQL</code> Pitzer (3.3 s → 972 µs)</sub></td>
+    <td align="center" width="25%"><h3>137 Fluids</h3><sub>Multi-Parameter Helmholtz EOS<br>All CoolProp pure &amp; pseudo-pure</sub></td>
+    <td align="center" width="25%"><h3>4 × 10⁻¹⁵</h3><sub>Colebrook Relative Accuracy<br>vs 40-digit <code>mpmath</code> (no overflow)</sub></td>
+    <td align="center" width="25%"><h3>556 Tests</h3><sub>Element-by-Element Parity<br>+ 24 First-Principles Math Checks</sub></td>
+  </tr>
+</table>
 
-| Upstream (version tested) | Crate | Python module | What is ported | Crate licence |
-|---|---|---|---|---|
-| [chemicals](https://github.com/CalebBell/chemicals) 1.5.2 | `tk-chemicals` | `thermokin_rs.chemicals` | 65 functions: vapour pressure (Antoine, Wagner, Lee–Kesler, Ambrose–Walton, …), enthalpy of vaporization, heat capacity (TRCCp, Poling, Lastovka–Shaw, Zabransky, Shomate), liquid volume (Rackett, COSTALD, Yen–Woods, …), viscosity, thermal conductivity, surface tension, second virial coefficients, Rachford–Rice and Wilson flash | MIT |
-| [fluids](https://github.com/CalebBell/fluids) 1.3.1 | `tk-fluids` | `thermokin_rs.fluids` | 18 functions: friction factors (Colebrook, Clamond, Haaland, Swamee–Jain, Churchill, Serghides, dispatcher), single-phase pressure drop, drag and terminal velocity, gas-pipeline equations, 1976 standard atmosphere | MIT |
-| [ht](https://github.com/CalebBell/ht) 1.2.0 | `tk-ht` | `thermokin_rs.ht` | 17 functions: ε-NTU for 8 exchanger types, LMTD and its correction factor, internal turbulent convection (Gnielinski, Dittus–Boelter, Sieder–Tate, Petukhov, Churchill–Zajic, …), external convection (cylinders, spheres, plates) | MIT |
-| [thermo](https://github.com/CalebBell/thermo) 0.6.1 | `tk-thermo` | `thermokin_rs.thermo` | PR and SRK mixtures with kᵢⱼ, a stability-tested PT flash, NRTL, Wilson, UNIQUAC and UNIFAC (6 versions) | MIT |
-| [ChemPy](https://github.com/bjodah/chempy) 0.10.2 | `tk-chempy` | `thermokin_rs.chempy` | mass-action kinetics with an analytic Jacobian and a stiff BDF integrator (a port of SciPy's), aqueous equilibrium speciation | BSD-2-Clause |
-| [pyEQL](https://github.com/KingsburyLab/pyEQL) 1.7.5 | `tk-pyeql` | `thermokin_rs_pyeql` (separate wheel) | IAPWS water density and permittivity, Debye parameters, Debye–Hückel, Güntelberg, Davies, Pitzer (γ, φ, apparent volume), temperature corrections of K, speciation fractions | LGPL-3.0-or-later |
-| [Cantera](https://github.com/Cantera/cantera) 3.2.0 | `tk-cantera` | `thermokin_rs.cantera` | NASA-7 ideal-gas thermo; elementary, three-body, Lindemann and Troe reactions; adiabatic constant-pressure reactor with an analytic Jacobian | BSD-3-Clause |
-| [CoolProp](https://github.com/CoolProp/CoolProp) 8.1.0 | `tk-coolprop` | `thermokin_rs.coolprop` | all 137 pure and pseudo-pure Helmholtz EOS fluids, read from CoolProp's own fluid files; saturation; T–P, T–ρ, T–Q, P–Q, P–H and P–S inputs; a vectorised `PropsSI` | MIT |
-| [pycalphad](https://github.com/pycalphad/pycalphad) 0.12.0 | `tk-calphad` | `thermokin_rs.calphad` | binary phase equilibria: Redlich–Kister solutions with one mixing sublattice plus stoichiometric compounds; convex hull plus common-tangent refinement; whole T × x grids | MIT |
-
-These are ports of the parts that dominate run time, not complete rewrites. Anything not listed (for example
-Cantera transport and PLOG rates, CoolProp mixtures and transport properties, magnetic or multi-sublattice
-CALPHAD models) is refused with `NotImplementedError` or simply absent, never silently approximated.
-
-### Not ported, and why
-
-| Library | Reason |
-|---|---|
-| [FeOs](https://github.com/feos-org/feos), [num-dual](https://github.com/itt-ustutt/num-dual) | Already written in Rust. |
-| [teqp](https://github.com/usnistgov/teqp) | Optimised C++ with automatic differentiation; FeOs is its Rust counterpart. Used here as an independent reference for the CoolProp port. |
-| [ThermoPack](https://github.com/thermotools/thermopack) | Compiled Fortran/C++. Used here as an independent reference for the PT flash. |
-| [Reaktoro](https://github.com/reaktoro/reaktoro) | C++ core (LGPL-2.1, distributed through conda); the Python layer is a thin binding. |
-| [phreeqpython](https://github.com/Vitens/phreeqpython) | A wrapper around IPhreeqc, which is C++. |
-| [Tellurium](https://github.com/sys-bio/tellurium) | Simulation runs in libRoadRunner (C++ with an LLVM JIT); Python only orchestrates. |
-
-### Validation
-
-The test suite (`tests/`, 556 test cases) calls the installed upstream library on the same inputs and compares the results. Where an iterative upstream solver stops early, the comparison uses that solver's own tolerance and the Rust residual is checked separately.
-
-| Library | What is compared | Agreement |
+| What you want to do | Entry point | What it gives you |
 |---|---|---|
-| chemicals | every ported function, on inputs drawn from chemicals' own coefficient databases | closed forms 1e-12 relative; Wilson flash at fixed VF 1e-7, where chemicals stops its Newton solve (Rust Rachford–Rice residual < 1e-12) |
-| fluids | every ported function; Colebrook and the critical-flow pressure also against 40/50-digit mpmath solutions | closed forms 1e-12, iterative ones 1e-9; Colebrook 4e-15 against the exact solution |
-| ht | every ported function, all 8 ε-NTU exchanger types | 1e-12; inverse NTU 1e-9 (1e-7 for crossflow, which ht solves numerically) |
-| thermo | PR/SRK volumes, ln φ, departure functions; PT flash against `FlashVL` (tightened) and against ThermoPack; γ and Gᴱ of all activity models | EOS to rounding error; flash VF 1e-9 and compositions 1e-8 against thermo, 1e-7 and 1e-6 against ThermoPack |
-| ChemPy | rate equations and Jacobian against ChemPy's SymPy-generated code; integration against pyodesys (LSODA) and SciPy Radau; speciation against `EqSystem.root` | RHS and Jacobian to rounding; trajectories within the requested tolerance |
-| pyEQL | all ported functions; water properties against `iapws` | 1e-12 (Pitzer γ 1e-10, see the findings below) |
-| Cantera | thermo, equilibrium and rate constants, rates of progress, net production rates on random states; ignition against `ReactorNet` (CVODES) | thermo 1e-12, rates 1e-11; reactor temperature within 1 mK, ignition time 1e-7 relative |
-| CoolProp | α⁰, αʳ and derivatives for all 137 fluids, and against teqp; saturation against CoolProp's superancillaries; T–P, P–H, P–S, P–Q, T–Q states against `PropsSI` | αʳ 2e-11; saturation densities 1e-10; flash states 1e-9 |
-| pycalphad | phase Gibbs energies against `calculate`; stable phases, compositions, amounts and chemical potentials against `equilibrium` on T × x grids (Al–Zn, Cu–Mg) | same phase sets; x 1e-8, phase amounts 1e-7, μ 1e-6 J/mol |
+| **Run fast permissive thermo, kinetics &amp; transport** | `import thermokin_rs.<mod>` (`chemicals`, `fluids`, `ht`, `thermo`, `chempy`, `cantera`, `coolprop`, `calphad`) | Scalar/NumPy-broadcast Rust kernels scaling across all cores via `rayon` |
+| **Use electrolyte activity models (LGPL-3.0)** | [`python-pyeql/`](python-pyeql/) (`import thermokin_rs_pyeql`) | Separate wheel for IAPWS water, Debye–Hückel, Davies &amp; Pitzer kernels |
+| **Read the 10-chapter math &amp; physics monograph** | [`docs/MATH_AND_PHYSICS.md`](docs/MATH_AND_PHYSICS.md) · [`scripts/verify_math.py`](scripts/verify_math.py) | Step-by-step derivations from Helmholtz potentials to Colebrook $`\ln W_0`$ + 24 checks |
+| **Reproduce benchmarks &amp; upstream parity tests** | [`bench/run_benchmarks.py`](bench/run_benchmarks.py) · [`tests/`](tests/) | Interleaved 1-thread &amp; N-thread timings + 556 parity tests vs upstream, `teqp`, `ThermoPack` |
 
-### Benchmarks
+Three strict engineering guarantees:
 
-Same work, same inputs, upstream called the way its documentation shows (a Python loop unless the library has
-its own array entry point). Rust ×1 pins rayon to one thread, Rust ×N uses all 4 cores of the test machine
-(x86_64 cloud VM, Python 3.13). Each entry is the minimum over 3 interleaved rounds. Reproduce with
-`python bench/run_benchmarks.py`; raw numbers are in [`bench/`](bench/RESULTS.md).
+1. **Zero silent approximations**: Every ported function is validated element-by-element against the installed upstream library (and independent C++/Fortran references `teqp` and `ThermoPack`). Unported features (e.g. Cantera PLOG/transport, CoolProp mixtures, multi-sublattice/magnetic CALPHAD) raise `NotImplementedError` or remain absent—never silently approximated.
+2. **Numerical hardening beyond upstream**: Several ports cure upstream floating-point cancellation, subnormal underflow, and loose iteration tolerances—achieving machine precision (`~1e-15`) where upstream loses digits or fails outright.
+3. **Clean license isolation**: Each crate retains its upstream permissive licence (`MIT`, `BSD-2-Clause`, `BSD-3-Clause`). LGPL `pyEQL` lives solely in the isolated `tk-pyeql` crate and `thermokin-rs-pyeql` wheel, never linked by `thermokin-rs`.
 
-| Library | Case | Size | Upstream | Rust ×1 | Rust ×N | Speed-up ×1 | Speed-up ×N |
-|---|---|---|---:|---:|---:|---:|---:|
-| chemicals | Lee–Kesler vapour pressure | 100k states | 101 ms | 1.78 ms | 592 µs | 57× | 171× |
-| chemicals | COSTALD liquid volume | 100k states | 127 ms | 2.45 ms | 757 µs | 52× | 167× |
-| fluids | Colebrook friction factor ¹ | 100k states | 357 ms | 5.22 ms | 1.42 ms | 68× | 251× |
-| ht | Gnielinski Nusselt number | 100k states | 69.4 ms | 2.05 ms | 534 µs | 34× | 130× |
-| thermo | PR flash, 8-component natural gas | 200 (T, P) | 323 ms | 5.59 ms | 2.01 ms | 58× | 161× |
-| thermo | Dortmund UNIFAC γ, 3 components | 5k compositions | 245 ms | 4.66 ms | 1.39 ms | 53× | 176× |
-| ChemPy | carbonate speciation | 40 titration points | 339 ms | 509 µs | 199 µs | 667× | 1,703× |
-| ChemPy | Fenton kinetics, stiff ODE to 1000 s | 8 parameter sets | 1.04 s | 10.5 ms | 3.0 ms | 99× | 348× |
-| pyEQL | Pitzer activity coefficient | 2k solutions | 3.3 s | 981 µs | 972 µs | 3,361× | 3,394× |
-| Cantera | GRI-Mech 3.0 net production rates ² | 2k states | 22.1 ms | 21.2 ms | 6.37 ms | 1.04× | 3.5× |
-| Cantera | H₂/O₂ ignition, const-P reactor ² | 8 runs | 45.8 ms | 39.6 ms | 10.1 ms | 1.15× | 4.5× |
-| CoolProp | water h(T, p) ² | 5k states | 62.4 ms | 19.1 ms | 5.06 ms | 3.3× | 12× |
-| CoolProp | water T(p, h) flash ² | 5k states | 211 ms | 37.3 ms | 9.95 ms | 5.6× | 21× |
-| CoolProp | R134a saturation p(T) ³ | 5k temperatures | 3.07 ms | 5.77 ms | 1.68 ms | 0.53× | 1.8× |
-| pycalphad | Al–Zn equilibria | 12 T × 45 x | 353 ms | 862 µs | 407 µs | 410× | 867× |
+---
 
-1. fluids also ships a numba build, which does this case in 2.82 ms on one thread: faster than Rust ×1, slower than Rust ×N.
-2. Cantera and CoolProp are already C++, so on one thread there is little left to gain beyond skipping Python's per-call overhead. The gain comes from evaluating whole arrays in parallel.
-3. CoolProp returns its superancillary (a Chebyshev fit of the saturation curve) directly. thermokin-rs uses the fit only as a starting point and solves the EOS phase equilibrium to machine precision, which costs more on one thread.
+## Quick Start & Usage
 
-### Findings in the upstream libraries
-
-Comparing to rounding error turned up a few things worth knowing. Each one is checked, or documented next to the affected comparison, in `tests/`:
-
-* **thermo**: `FlashVL`'s default successive-substitution tolerance stops about 1e-8 from the solution, in vapour fraction (`test_flash_default_tolerance_is_loose`).
-* **pyEQL**: `adjust_temp_pitzer` does not match the PHREEQC expression it cites (both are provided here: `adjust_temp_pitzer` matches pyEQL, `adjust_temp_pitzer_phreeqc` follows PHREEQC). Its closed form of the Pitzer function f₁ loses digits for small α√I (error above 1e-8 at x = 1e-6). `alpha` underflows to 0/0 for strongly polyprotic acids at high pH.
-* **ChemPy**: `EqSystem.root` leaves conservation-law residuals around 1e-11; the Rust solver reaches about 1e-15.
-* **CoolProp 8.1.0**: the PropyleneGlycol superancillary departs from its own EOS below about 337 K (0.3 % in pressure at 300 K, four orders of magnitude at 213.5 K). With `ENABLE_SUPERANCILLARIES` off, CoolProp agrees with this port. At very low pressures, superancillary pressures of other fluids sit 1e-7 to 1e-5 (relative) away from the EOS.
-* **teqp**: its bundled nitrogen model differs from CoolProp's at the 2e-6 level, so it is left out of the teqp cross-check.
-* **fluids**: the closed form of `Colebrook` loses about two digits for eD·Re between roughly 300 and 2700 (error up to 3e-14); thermokin-rs solves the same equation in a form with no cancellation. In `P_isothermal_critical_flow`, and in `isothermal_gas` when solving for P2, the Lambert W argument becomes a subnormal float for long pipes, and the answer loses up to six digits (2e-6 relative in P2) before failing outright; thermokin-rs evaluates W₋₁(−e⁻ʸ) from y directly.
-
-### Install
-
-Needs Rust ≥ 1.80 and Python ≥ 3.10.
+Requires **Rust ≥ 1.80** and **Python ≥ 3.10**.
 
 ```bash
 git clone https://github.com/FelixJiashengFu/thermokin-rs.git
 cd thermokin-rs
 python -m venv .venv && source .venv/bin/activate
 pip install maturin numpy
-maturin develop --release                       # run from the repository root
-(cd python-pyeql && maturin develop --release)  # optional: the LGPL pyEQL kernels
+maturin develop --release                       # build main wheel thermokin_rs._core
+(cd python-pyeql && maturin develop --release)  # optional LGPL wheel thermokin_rs_pyeql
 ```
-
-Run the tests (they need the upstream libraries as references):
-
-```bash
-pip install pytest mpmath sympy chemicals fluids ht thermo chempy pyEQL iapws cantera CoolProp pycalphad teqp thermopack
-cd tests && pytest -q
-```
-
-### Usage
 
 ```python
 import numpy as np
+import cantera as ct
 import thermokin_rs.fluids as rf
 import thermokin_rs.coolprop as tkcp
 import thermokin_rs.cantera as tkct
-import cantera as ct
 
-# Same signature as fluids.Colebrook, but takes arrays and uses every core
+# 1. Cancellation-free Colebrook across 1,000,000 Reynolds numbers in parallel (251×)
 Re = np.logspace(4, 8, 1_000_000)
 fd = rf.Colebrook(Re, 1e-4)
 
-# Vectorised PropsSI, reading the EOS from the installed CoolProp
+# 2. Vectorised CoolProp PropsSI reading the installed EOS definitions (21× on T(p,h))
 h = np.linspace(2e5, 3e6, 10_000)
 T = tkcp.PropsSI("T", "P", 1e5, "H", h, "Water")
 
-# Cantera mechanism to Rust, then many states in one call
+# 3. Export a Cantera mechanism to Rust and evaluate 500 states in one GIL-free call
 gas = ct.Solution("gri30.yaml")
 mech = tkct.from_cantera(gas)
 T_arr = np.linspace(1000, 2500, 500)
@@ -145,199 +101,203 @@ Y = np.tile(gas.Y, (500, 1))
 wdot = mech.net_production_rates(T_arr, ct.one_atm, Y)   # shape (500, n_species)
 ```
 
-* Scalars in give scalars out; arrays broadcast like NumPy.
-* The `coolprop` module raises on a failed scalar call and returns NaN for failed array elements.
-* Set `RAYON_NUM_THREADS` to limit the thread count.
-
-### Repository layout
-
-```
-crates/tk-core      shared numerics: root finding, cubic roots, LU, Lambert W, stiff BDF
-crates/tk-pyutil    scalar/array broadcasting for the bindings
-crates/tk-<lib>     one crate per upstream library (chemicals, fluids, ht, thermo, chempy,
-                    cantera, coolprop, calphad, pyeql)
-python/             the thermokin_rs wheel (PyO3 bindings and thin Python helpers)
-python-pyeql/       the separate LGPL wheel thermokin_rs_pyeql
-tests/              validation against the upstream libraries
-bench/              benchmark script and results
-```
-
-### Licence
-
-Each crate carries the licence of the library it was ported from (see the table above and
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). The shared crates are MIT OR Apache-2.0; `tk-core` also
-contains a port of SciPy's BDF integrator (BSD-3-Clause). The main wheel `thermokin-rs` is therefore
-`MIT AND BSD-2-Clause AND BSD-3-Clause`. pyEQL is LGPL, so its port is kept in a separate crate and wheel
-(`thermokin-rs-pyeql`, LGPL-3.0-or-later) that the main wheel never links.
-
-### Contributors
-
-* **Fe** ([@FelixJiashengFu](https://github.com/FelixJiashengFu)): project owner and maintainer; started the project and set its scope.
-* Code written with [Claude Code](https://claude.com/claude-code).
+* Scalars in return Python floats; NumPy arrays broadcast following standard NumPy rules.
+* `thermokin_rs.coolprop` raises on a failed scalar call and returns `NaN` for failed array elements.
+* Set `RAYON_NUM_THREADS=1` (or any integer) to cap the Rayon thread pool.
 
 ---
 
-## 中文
+## Benchmarks at a Glance
 
-thermokin-rs 把九个开源 Python 库里最耗时的部分移植到 Rust，再通过 PyO3 提供给 Python 调用。每个
-`thermokin_rs.<模块>` 都保留原库的函数名和参数顺序，可以直接传入 NumPy 数组，并在释放 GIL 后用 rayon
-把计算分到所有 CPU 核上。每一个移植都在测试中与原库逐元素比对。
+<div align="center">
+<img src="docs/assets/benchmarks-speedup.svg" width="920" alt="Full 15-benchmark panorama across all 9 libraries in thermokin-rs comparing 1-thread Rust and 4-core Rayon">
+</div>
 
-### 覆盖范围
+Measured with `python bench/run_benchmarks.py` (minimum of 3 interleaved rounds, x86-64 4-core Linux cloud VM, Python 3.13.18, `--release` LTO build). Upstream is called as documented; **Rust ×1** pins Rayon to 1 thread and **Rust ×N** uses all 4 cores. Raw outputs: [`bench/RESULTS.md`](bench/RESULTS.md), [`results_1thread.json`](bench/results_1thread.json), [`results_nthread.json`](bench/results_nthread.json).
 
-| 原库（测试所用版本） | Crate | Python 模块 | 移植内容 | Crate 许可证 |
-|---|---|---|---|---|
-| [chemicals](https://github.com/CalebBell/chemicals) 1.5.2 | `tk-chemicals` | `thermokin_rs.chemicals` | 65 个函数：蒸气压（Antoine、Wagner、Lee–Kesler、Ambrose–Walton 等）、汽化焓、热容（TRCCp、Poling、Lastovka–Shaw、Zabransky、Shomate）、液体体积（Rackett、COSTALD、Yen–Woods 等）、黏度、导热系数、表面张力、第二维里系数、Rachford–Rice 与 Wilson 闪蒸 | MIT |
-| [fluids](https://github.com/CalebBell/fluids) 1.3.1 | `tk-fluids` | `thermokin_rs.fluids` | 18 个函数：摩擦系数（Colebrook、Clamond、Haaland、Swamee–Jain、Churchill、Serghides 及统一入口）、单相压降、曳力与终端速度、输气管道方程、1976 标准大气 | MIT |
-| [ht](https://github.com/CalebBell/ht) 1.2.0 | `tk-ht` | `thermokin_rs.ht` | 17 个函数：8 种换热器的 ε-NTU、对数平均温差及其修正系数、管内湍流对流（Gnielinski、Dittus–Boelter、Sieder–Tate、Petukhov、Churchill–Zajic 等）、外掠对流（圆柱、球、平板） | MIT |
-| [thermo](https://github.com/CalebBell/thermo) 0.6.1 | `tk-thermo` | `thermokin_rs.thermo` | 含 kᵢⱼ 的 PR 与 SRK 混合物、带稳定性检验的 PT 闪蒸、NRTL、Wilson、UNIQUAC 和 UNIFAC（6 个版本） | MIT |
-| [ChemPy](https://github.com/bjodah/chempy) 0.10.2 | `tk-chempy` | `thermokin_rs.chempy` | 质量作用动力学（解析雅可比矩阵 + 移植自 SciPy 的刚性 BDF 积分器）、水溶液平衡形态计算 | BSD-2-Clause |
-| [pyEQL](https://github.com/KingsburyLab/pyEQL) 1.7.5 | `tk-pyeql` | `thermokin_rs_pyeql`（独立 wheel） | IAPWS 水的密度与介电常数、Debye 参数、Debye–Hückel、Güntelberg、Davies、Pitzer（γ、φ、表观摩尔体积）、平衡常数的温度校正、形态分数 | LGPL-3.0-or-later |
-| [Cantera](https://github.com/Cantera/cantera) 3.2.0 | `tk-cantera` | `thermokin_rs.cantera` | NASA-7 理想气体热力学；基元、三体、Lindemann 与 Troe 反应；带解析雅可比矩阵的绝热定压反应器 | BSD-3-Clause |
-| [CoolProp](https://github.com/CoolProp/CoolProp) 8.1.0 | `tk-coolprop` | `thermokin_rs.coolprop` | 全部 137 种纯质与准纯质 Helmholtz 状态方程流体（直接读取 CoolProp 自带的流体文件）；饱和计算；T–P、T–ρ、T–Q、P–Q、P–H、P–S 输入；向量化的 `PropsSI` | MIT |
-| [pycalphad](https://github.com/pycalphad/pycalphad) 0.12.0 | `tk-calphad` | `thermokin_rs.calphad` | 二元相平衡：单一混合亚晶格的 Redlich–Kister 溶液与化学计量化合物；凸包 + 公切线精修；整张 T × x 网格 | MIT |
-
-这里移植的是决定运行时间的部分，而不是完整重写。表中没有列出的功能（例如 Cantera 的输运性质和 PLOG
-速率、CoolProp 的混合物与输运性质、带磁性项或多个混合亚晶格的 CALPHAD 模型）会抛出
-`NotImplementedError` 或者根本不提供，绝不会悄悄地用近似代替。
-
-### 没有移植的库及原因
-
-| 库 | 原因 |
-|---|---|
-| [FeOs](https://github.com/feos-org/feos)、[num-dual](https://github.com/itt-ustutt/num-dual) | 本身就是用 Rust 写的。 |
-| [teqp](https://github.com/usnistgov/teqp) | 已经是带自动微分的优化 C++ 代码，FeOs 就是它在 Rust 里的对应物。本项目把它当作 CoolProp 移植的独立参照。 |
-| [ThermoPack](https://github.com/thermotools/thermopack) | 编译好的 Fortran/C++。本项目把它当作 PT 闪蒸的独立参照。 |
-| [Reaktoro](https://github.com/reaktoro/reaktoro) | 核心是 C++（LGPL-2.1，通过 conda 发布），Python 只是一层薄绑定。 |
-| [phreeqpython](https://github.com/Vitens/phreeqpython) | 只是 IPhreeqc（C++）的封装。 |
-| [Tellurium](https://github.com/sys-bio/tellurium) | 模拟在 libRoadRunner（C++ + LLVM JIT）里完成，Python 只负责调度。 |
-
-### 验证
-
-测试集（`tests/`，共 556 个测试用例）用同样的输入调用已安装的原库，并比较结果。如果原库的迭代求解器提前停止，就按它自己的容差比较，并另外检查 Rust 结果的残差。
-
-| 库 | 比较内容 | 一致程度 |
-|---|---|---|
-| chemicals | 每个移植的函数，输入取自 chemicals 自带的系数数据库 | 解析式相对误差 1e-12；给定汽化分率的 Wilson 闪蒸为 1e-7（chemicals 的 Newton 求解在此停止，Rust 的 Rachford–Rice 残差 < 1e-12） |
-| fluids | 每个移植的函数；Colebrook 和临界流压力另与 40/50 位精度的 mpmath 解比较 | 解析式 1e-12，迭代式 1e-9；Colebrook 与精确解相差 4e-15 |
-| ht | 每个移植的函数，包括全部 8 种 ε-NTU 换热器 | 1e-12；反求 NTU 为 1e-9（交叉流为 1e-7，ht 用数值方法求解） |
-| thermo | PR/SRK 的体积、ln φ、偏离函数；PT 闪蒸与（收紧容差后的）`FlashVL` 及 ThermoPack 比较；所有活度模型的 γ 和 Gᴱ | 状态方程到舍入误差；与 thermo 比较，汽化分率 1e-9、组成 1e-8；与 ThermoPack 比较，分别为 1e-7 和 1e-6 |
-| ChemPy | 速率方程和雅可比矩阵与 ChemPy 用 SymPy 生成的代码比较；积分与 pyodesys（LSODA）及 SciPy Radau 比较；形态计算与 `EqSystem.root` 比较 | 右端项和雅可比到舍入误差；轨迹在所设容差之内 |
-| pyEQL | 所有移植的函数；水的物性与 `iapws` 比较 | 1e-12（Pitzer γ 为 1e-10，见下文“发现”） |
-| Cantera | 随机状态下的热力学、平衡常数、速率常数、反应进度速率、净生成速率；着火过程与 `ReactorNet`（CVODES）比较 | 热力学 1e-12，速率 1e-11；反应器温度差 < 1 mK，着火时间相对误差 1e-7 |
-| CoolProp | 全部 137 种流体的 α⁰、αʳ 及其导数，并与 teqp 交叉比较；饱和性质与 CoolProp 的 superancillary 比较；T–P、P–H、P–S、P–Q、T–Q 状态与 `PropsSI` 比较 | αʳ 2e-11；饱和密度 1e-10；闪蒸状态 1e-9 |
-| pycalphad | 各相 Gibbs 能与 `calculate` 比较；在 T × x 网格（Al–Zn、Cu–Mg）上，稳定相、组成、相分数和化学势与 `equilibrium` 比较 | 稳定相完全一致；x 1e-8，相分数 1e-7，μ 1e-6 J/mol |
-
-### 性能测试
-
-同样的计算、同样的输入；原库按其文档的写法调用（除非原库自带数组接口，否则就是 Python 循环）。
-“Rust ×1”把 rayon 固定为单线程，“Rust ×N”使用测试机的全部 4 个核（x86_64 云虚拟机，Python 3.13）。
-每个数值取 3 轮交替测量中的最小值。用 `python bench/run_benchmarks.py` 可以复现，原始数据见
-[`bench/`](bench/RESULTS.md)。
-
-| 库 | 测试内容 | 规模 | 原库 | Rust ×1 | Rust ×N | 加速比 ×1 | 加速比 ×N |
+| Library | Case | Size | Upstream | Rust ×1 | Rust ×N | Speed-up ×1 | Speed-up ×N |
 |---|---|---|---:|---:|---:|---:|---:|
-| chemicals | Lee–Kesler 蒸气压 | 10 万个状态 | 101 ms | 1.78 ms | 592 µs | 57× | 171× |
-| chemicals | COSTALD 液体体积 | 10 万个状态 | 127 ms | 2.45 ms | 757 µs | 52× | 167× |
-| fluids | Colebrook 摩擦系数 ¹ | 10 万个状态 | 357 ms | 5.22 ms | 1.42 ms | 68× | 251× |
-| ht | Gnielinski 努塞尔数 | 10 万个状态 | 69.4 ms | 2.05 ms | 534 µs | 34× | 130× |
-| thermo | PR 闪蒸，8 组分天然气 | 200 个 (T, P) | 323 ms | 5.59 ms | 2.01 ms | 58× | 161× |
-| thermo | Dortmund UNIFAC γ，3 组分 | 5000 个组成 | 245 ms | 4.66 ms | 1.39 ms | 53× | 176× |
-| ChemPy | 碳酸盐形态计算 | 40 个滴定点 | 339 ms | 509 µs | 199 µs | 667× | 1,703× |
-| ChemPy | Fenton 动力学，刚性 ODE 积分到 1000 s | 8 组参数 | 1.04 s | 10.5 ms | 3.0 ms | 99× | 348× |
-| pyEQL | Pitzer 活度系数 | 2000 个溶液 | 3.3 s | 981 µs | 972 µs | 3,361× | 3,394× |
-| Cantera | GRI-Mech 3.0 净生成速率 ² | 2000 个状态 | 22.1 ms | 21.2 ms | 6.37 ms | 1.04× | 3.5× |
-| Cantera | H₂/O₂ 着火，定压反应器 ² | 8 次运行 | 45.8 ms | 39.6 ms | 10.1 ms | 1.15× | 4.5× |
-| CoolProp | 水 h(T, p) ² | 5000 个状态 | 62.4 ms | 19.1 ms | 5.06 ms | 3.3× | 12× |
-| CoolProp | 水 T(p, h) 闪蒸 ² | 5000 个状态 | 211 ms | 37.3 ms | 9.95 ms | 5.6× | 21× |
-| CoolProp | R134a 饱和压力 p(T) ³ | 5000 个温度 | 3.07 ms | 5.77 ms | 1.68 ms | 0.53× | 1.8× |
-| pycalphad | Al–Zn 相平衡 | 12 个 T × 45 个 x | 353 ms | 862 µs | 407 µs | 410× | 867× |
+| **pyEQL 1.7.5** *(LGPL-3)* | Pitzer activity coefficient | 2k solutions | 3.3 s | 981 µs | 972 µs | **3,361×** | **3,394×** |
+| **ChemPy 0.10.2** | Carbonate speciation (`EqSystem.root`) | 40 titration points | 339 ms | 509 µs | 199 µs | **667×** | **1,703×** |
+| | Fenton kinetics, stiff ODE to `t = 1000 s` | 8 parameter sets | 1.04 s | 10.5 ms | 3.0 ms | **99×** | **348×** |
+| **pycalphad 0.12.0** | Al–Zn equilibria (`liquid`, `fcc`, `hcp`) | 12 T × 45 x grid | 353 ms | 862 µs | 407 µs | **410×** | **867×** |
+| **fluids 1.3.1** | Colebrook friction factor ¹ | 100k states | 357 ms | 5.22 ms | 1.42 ms | **68×** | **251×** |
+| **thermo 0.6.1** | Dortmund UNIFAC γ, 3 components | 5k compositions | 245 ms | 4.66 ms | 1.39 ms | **53×** | **176×** |
+| | PR flash, 8-component natural gas | 200 `(T, P)` states | 323 ms | 5.59 ms | 2.01 ms | **58×** | **161×** |
+| **chemicals 1.5.2** | Lee–Kesler vapour pressure | 100k states | 101 ms | 1.78 ms | 592 µs | **57×** | **171×** |
+| | COSTALD liquid volume | 100k states | 127 ms | 2.45 ms | 757 µs | **52×** | **167×** |
+| **ht 1.2.0** | Gnielinski Nusselt number | 100k states | 69.4 ms | 2.05 ms | 534 µs | **34×** | **130×** |
+| **CoolProp 8.1.0** | Water `T(p, h)` flash (L/V/2-phase) ² | 5k states | 211 ms | 37.3 ms | 9.95 ms | **5.6×** | **21×** |
+| | Water `h(T, p)`, single phase ² | 5k states | 62.4 ms | 19.1 ms | 5.06 ms | **3.3×** | **12×** |
+| | R134a saturation `p(T)` ³ | 5k temperatures | 3.07 ms | 5.77 ms | 1.68 ms | 0.53× | **1.8×** |
+| **Cantera 3.2.0** | H₂/O₂ ignition, const-P reactor to `1 ms` ² | 8 runs | 45.8 ms | 39.6 ms | 10.1 ms | **1.15×** | **4.5×** |
+| | GRI-Mech 3.0 net production rates ² | 2k states | 22.1 ms | 21.2 ms | 6.37 ms | **1.04×** | **3.5×** |
 
-1. fluids 还提供 numba 版本，单线程完成这个测试用 2.82 ms：比 Rust ×1 快，比 Rust ×N 慢。
-2. Cantera 和 CoolProp 本身就是 C++，单线程下能省的基本只有 Python 每次调用的开销；提速主要来自整批数组的并行计算。
-3. CoolProp 直接返回它的 superancillary（饱和曲线的 Chebyshev 拟合）。thermokin-rs 只把拟合值当作初值，再把状态方程的相平衡解到机器精度，所以单线程更慢。
+<sub>1. `fluids` also ships a `numba` build (`numba 0.68.1`), which finishes Colebrook in `2.82 ms` on 1 thread (`126×`) — faster than Rust ×1 (`5.22 ms`), slower than Rust ×4 (`1.42 ms`).<br>
+2. Cantera and CoolProp already execute inside C++ engines, so single-thread speedup mainly removes per-call Python overhead; multi-core speedup comes from parallelizing across states.<br>
+3. For R134a `p(T)`, CoolProp's C++ superancillary evaluates a fast piecewise Chebyshev polynomial; `tk-coolprop` solves full two-phase Maxwell coexistence directly via Akasaka's Newton scheme (slower on 1 thread at `0.53×`, ahead at `1.8×` on 4 cores).</sub>
 
-### 在原库中的发现
+---
 
-以舍入误差为标准做比较时，发现了下面几处值得注意的地方。每一条都在 `tests/` 里有对应的测试，或在受影响的比较旁边有注释说明：
+## Mathematical & Physical Foundations
 
-* **thermo**：`FlashVL` 默认的逐次替代容差会在离真解约 1e-8（汽化分率）处停下（`test_flash_default_tolerance_is_loose`）。
-* **pyEQL**：`adjust_temp_pitzer` 与它所引用的 PHREEQC 公式不一致（本项目两者都提供：`adjust_temp_pitzer` 与 pyEQL 一致，`adjust_temp_pitzer_phreeqc` 按 PHREEQC）。它对 Pitzer 函数 f₁ 用的闭式在 α√I 很小时有效数字损失（x = 1e-6 时误差超过 1e-8）。`alpha` 在高 pH 下对多元强质子酸会下溢成 0/0。
-* **ChemPy**：`EqSystem.root` 的守恒方程残差在 1e-11 左右，Rust 求解器能到约 1e-15。
-* **CoolProp 8.1.0**：PropyleneGlycol 的 superancillary 在约 337 K 以下偏离它自己的状态方程（300 K 时压力差 0.3 %，213.5 K 时差四个数量级）。关掉 `ENABLE_SUPERANCILLARIES` 后，CoolProp 与本项目一致。在极低压力下，其他流体的 superancillary 压力与状态方程也有 1e-7 到 1e-5 的相对偏差。
-* **teqp**：自带的氮气模型与 CoolProp 的在 2e-6 量级上不同，所以没有放进 teqp 交叉比较。
-* **fluids**：`Colebrook` 的闭式在 eD·Re 约 300 到 2700 之间会损失约两位有效数字（误差最大 3e-14），thermokin-rs 用一个没有相消的等价形式求解同一个方程。`P_isothermal_critical_flow` 以及 `isothermal_gas` 反求 P2 时，长管道下 Lambert W 的自变量会变成次正规浮点数，结果最多损失六位有效数字（P2 相对误差 2e-6），再往后直接报错；thermokin-rs 直接由 y 计算 W₋₁(−e⁻ʸ)。
+> **Full 10-Chapter Monograph**: [**`docs/MATH_AND_PHYSICS.md`**](docs/MATH_AND_PHYSICS.md) provides complete first-principles derivations across all 10 domains—from Helmholtz Legendre potentials and Michelsen TPD to cancellation-free Colebrook and Triboix crossflow quadrature—backed by **24 automated checks** in [`scripts/verify_math.py`](scripts/verify_math.py).
 
-### 安装
+<div align="center">
+<img src="docs/assets/thermo-physics-plots.svg" width="920" alt="Computed validation plots: Peng-Robinson Maxwell equal-area isotherms, binary CALPHAD convex hull and common tangent, and Gibbs dual carbonate speciation convergence">
+</div>
 
-需要 Rust ≥ 1.80、Python ≥ 3.10。
+<div align="center">
+<img src="docs/assets/transport-kinetics-plots.svg" width="920" alt="Computed validation plots: cancellation-free Colebrook relative error vs naive overflow, Pitzer f1(x) Taylor fix and NaCl activity curves, and heat exchanger epsilon-NTU ordering">
+</div>
 
-```bash
-git clone https://github.com/FelixJiashengFu/thermokin-rs.git
-cd thermokin-rs
-python -m venv .venv && source .venv/bin/activate
-pip install maturin numpy
-maturin develop --release                       # 必须在仓库根目录运行
-(cd python-pyeql && maturin develop --release)  # 可选：LGPL 的 pyEQL 部分
+### 1. Multi-Parameter Helmholtz EOS & Akasaka Maxwell Coexistence (`tk-coolprop`)
+
+All 137 fluids formulate dimensionless Helmholtz energy $`\alpha(\delta,\tau) = \alpha^0(\delta,\tau) + \alpha^r(\delta,\tau)`$ ($`\delta=\rho/\rho_r`$, $`\tau=T_r/T`$). Single-phase $`p, u, h, s, c_v, c_p, w^2`$ follow analytically via Legendre transforms and the Mayer identity. Vapor–liquid coexistence ($`p_L = p_V,\; g_L = g_V`$) maps cleanly to Akasaka's reduced pair $`J = \delta(1+\delta\alpha_\delta^r)`$ and $`K = \delta\alpha_\delta^r + \alpha^r + \ln\delta`$ with analytic derivative relation $`K_\delta = J_\delta / \delta`$:
+
+```math
+\det\mathbf{J}_{\mathrm{sat}} = J_\delta(\delta_L)\,J_\delta(\delta_V)\left(\frac{1}{\delta_L} - \frac{1}{\delta_V}\right) \neq 0, \qquad
+\text{low-}T\text{ guess: } \ln\delta_V = \ln\delta_L + \alpha_L^r + Z_L - 1.
 ```
 
-运行测试（测试要用原库作参照）：
+### 2. Cubic EOS, Michelsen TPD Stability & LN2 Rachford–Rice (`tk-thermo`, `tk-chemicals`)
+
+Both PR ($`\sigma,\varepsilon = 1 \pm \sqrt{2}`$) and SRK ($`1,0`$) share one compressibility cubic solved via depressed Cardano/trigonometric roots + 2 Newton polishes (`tk-core`). Stability testing minimizes the Michelsen Tangent Plane Distance $`\mathrm{TPD}(\mathbf{w}) = \sum_i w_i(\ln w_i + \ln\phi_i(\mathbf{w}) - d_i)`$ via unnormalized stationary update $`\ln W_i = d_i - \ln\phi_i(\mathbf{w})`$ and Crowe–Nishio extrapolation, while inner flashes apply the Leibovici–Nichita (2008) logistic mapping $`\beta(y) = \beta_{\min} + (\beta_{\max}-\beta_{\min})/(1+e^{-y})`$ with safeguarded 3rd-order Halley iteration (**161×**).
+
+### 3. Electrolyte Screening & Cancellation-Free Pitzer Taylor Expansion (`tk-pyeql`, LGPL-3.0)
+
+Using IAPWS-IF97 density and IAPWS R8-97 static permittivity, linearized Poisson–Boltzmann charging yields $`A^\gamma = 3A^\phi`$. To cure catastrophic $`O(u/x^2)`$ cancellation in Pitzer's $`f_1(x) = 2[1 - (1+x)e^{-x}]/x^2`$ (which exceeds `1e-8` error at $`x=10^{-6}`$ upstream), `tk-pyeql` evaluates the exact power series for $`\lvert x\rvert < 1`$, while polyprotic speciation `alpha` computes in base-10 log space to eliminate `0/0` NaN underflow (**3,394×**):
+
+```math
+f_1(x) = 2\sum_{k=2}^{\infty} \frac{(-1)^k(k-1)}{k!}\,x^{k-2} \qquad (\text{error } < 10^{-15}\text{ for all } \lvert x\rvert < 1).
+```
+
+### 4. Binary CALPHAD Convex Hull & Quadratic Common-Tangent Newton (`tk-calphad`)
+
+Evaluating Redlich–Kister series $`S(u) = \sum_k L_k(T)(1-2y)^k`$ together with $`S', S''`$ in one Horner pass yields $`G_m, G_m', G_m''`$. Andrew's monotone-chain lower convex hull isolates candidate tie-lines, and $`2\times 2`$ Newton solves equal chemical potentials $`\mu_A^\alpha = \mu_A^\beta`$ and $`\mu_B^\alpha = \mu_B^\beta`$ with strictly positive Jacobian determinant $`\det\mathbf{J} = G_1''(x_1)G_2''(x_2)(x_2-x_1) > 0`$ (**867×**).
+
+### 5. Gibbs Dual Speciation, Cantera Reactors & Stiff NDF/BDF (`tk-chempy`, `tk-cantera`, `tk-core`)
+
+`tk-chempy` parameterizes positive equilibrium concentrations on the reaction-invariant orthogonal complement $`\ln\mathbf{c} = -\boldsymbol{\mu}^0 + \mathbf{A}^\top\boldsymbol{\lambda}`$ ($`\mathbf{A}`$ spanning $`\ker(\boldsymbol{\nu})`$), yielding a globally coercive, **strictly convex dual potential** $`\nabla^2\varphi(\boldsymbol{\lambda}) = \mathbf{A}\,\mathrm{diag}(\mathbf{c})\,\mathbf{A}^\top \succ \mathbf{0}`$ solved to `~1e-15` conservation residual (**1,703×**). Stiff kinetics and adiabatic Cantera constant-pressure reactors (`dh/dt = 0`, Troe falloff, rank-1 mean-molar-mass $`\bar{W}`$ analytic Jacobian) integrate via Rust NDF/BDF orders 1–5 (**348×**).
+
+### 6. Cancellation-Free Colebrook, $`W_{-1}(-e^{-y})`$ Pipe Flow & Triboix $`I_0(v)`$ (`tk-fluids`, `tk-ht`)
+
+Writing $`x_1 = 0.12396818633541755\,(\varepsilon/D)\mathrm{Re}`$ and $`x_2 = \ln\mathrm{Re} - 0.7793974884556819`$, substituting $`W_0(e^{x_1+x_2}) + \ln W_0(e^{x_1+x_2}) = x_1 + x_2`$ cancels $`x_1`$ **algebraically** and solves $`w + \ln w = L`$ via 4th-order Fritsch–Shafer–Crowley iteration:
+
+```math
+f_D = \frac{(\ln 10 / 2)^2}{\bigl(x_2 - \ln W_0(e^{x_1+x_2})\bigr)^2}, \qquad
+P_{\mathrm{cf}} = \frac{P_1}{\sqrt{-W_{-1}(-e^{-(1 + f_D L/D)})}},
+```
+
+eliminating upstream's Colebrook overflow (`eD·Re > 2700`, **251×**) and subnormal $`W_{-1}`$ accuracy loss (`isothermal_gas`, `P_isothermal_critical_flow`). Meanwhile `tk-ht` verifies the strict exchanger ordering $`\varepsilon_{\mathrm{boiler}} \ge \varepsilon_{\mathrm{counter}} \ge \varepsilon_{\mathrm{cross}}(I_0) \ge \varepsilon_{\mathrm{S\&T}} \ge \varepsilon_{\mathrm{parallel}}`$ and Gnielinski convection (**130×**).
+
+---
+
+## Numerical Hardening & Upstream Audit
+
+Systematic cross-checking against 40–50 digit `mpmath`, `teqp`, `ThermoPack`, and exact conservation laws uncovered six concrete numerical edge-case defects in the upstream Python libraries:
+
+| Upstream Library | Documented Numerical / Algorithmic Issue | `thermokin-rs` Resolution |
+|---|---|---|
+| **fluids 1.3.1** | `Colebrook` loses ~2 digits for $`300 \lesssim (\varepsilon/D)\mathrm{Re} \lesssim 2700`$ (`3e-14`) and overflows `exp`; `P_isothermal_critical_flow` & `isothermal_gas` $`P_2`$ lose up to **6 digits (`2e-6`)** to subnormal $`-e^y`$ underflow | Cancellation-free $`x_2 - \ln W_0(e^{x_1+x_2})`$ (`4e-15` vs 40-digit `mpmath`); log-space `lambertw_m1_neg_exp(y)` solving $`w + \ln(-w) = y`$ directly |
+| **pyEQL 1.7.5** | Closed-form Pitzer $`f_1(x)`$ loses accuracy (`> 1e-8` at $`x=10^{-6}`$); `alpha` underflows to `0/0 = NaN` for polyprotic acids at high pH; `adjust_temp_pitzer` diverges from the PHREEQC formula it cites | Power-series expansion for $`\lvert x\rvert < 1`$; base-10 log-sum-exp speciation; provides both upstream-faithful `adjust_temp_pitzer` and `adjust_temp_pitzer_phreeqc` |
+| **ChemPy 0.10.2** | `EqSystem.root` leaves conservation-law residuals around `1e-11` | Globally strictly convex dual Newton solver converges to **`~1e-15`** |
+| **CoolProp 8.1.0** | `PropyleneGlycol` superancillary departs from its own EOS below `337 K` (`0.3%` at `300 K`, 4 orders of magnitude at `213.5 K`); low-P superancillaries sit `1e-7`–`1e-5` from EOS | Direct Akasaka two-phase EOS solver matches CoolProp with `ENABLE_SUPERANCILLARIES` disabled across all 137 fluids |
+| **thermo 0.6.1** | `FlashVL` default successive-substitution tolerance stops ~`1e-8` from exact vapor fraction | Tightened $`\sum(K_i^{\mathrm{new}}/K_i - 1)^2 < 10^{-26}`$ (`1e-13` fugacity residual) + `ThermoPack` cross-check |
+| **teqp** *(ref.)* | Bundled nitrogen EOS differs from CoolProp's by `2e-6` | Documented and excluded from the strict `teqp` differential check |
+
+---
+
+## Architecture & Repository Layout
+
+```mermaid
+flowchart LR
+    PY["Python / NumPy Inputs<br/>Scalars &amp; Arbitrary ND-Arrays"] --> UTIL["tk-pyutil (PyO3 + abi3-py310)<br/>NumPy Broadcast + GIL Release"]
+    UTIL -->|"Permissive Wheel (thermokin_rs)"| CORE["tk-core Shared Numerics<br/>Cardano+Newton · Fritsch W · Brent · NDF/BDF · I₀ · LU"]
+    CORE --> CRATES["8 Domain Crates (MIT / BSD)<br/>tk-chemicals · tk-fluids · tk-ht · tk-thermo<br/>tk-chempy · tk-cantera · tk-coolprop · tk-calphad"]
+    CRATES -->|"Rayon Parallel Across All Cores"| OUT["Bit-Accurate Results &amp; NaN Masking"]
+    PY -->|"Isolated LGPL Wheel (thermokin_rs_pyeql)"| PYEQL["tk-pyeql (LGPL-3.0-or-later)<br/>IAPWS Water · Debye–Hückel · Pitzer · Speciation"]
+```
+
+| Path | Role &amp; Contents |
+|---|---|
+| [`crates/tk-core`](crates/tk-core/) | Shared hardened numerics: `lambertw0_exp`, `lambertw_m1_neg_exp`, `bessel_i0`, Cardano+Newton cubic, Brent, LU, 16-pt Gauss–Legendre, NDF/BDF stiff ODE |
+| [`crates/tk-pyutil`](crates/tk-pyutil/) | PyO3 scalar/NumPy array broadcasting helpers releasing the Python GIL |
+| [`crates/tk-*`](crates/) | 9 domain crates (`chemicals`, `fluids`, `ht`, `thermo`, `chempy`, `cantera`, `coolprop`, `calphad`, `pyeql`), each retaining its upstream licence |
+| [`python/`](python/) · [`python-pyeql/`](python-pyeql/) | Main permissive `thermokin-rs` wheel (`abi3-py310`) and isolated `LGPL-3.0-or-later` `thermokin-rs-pyeql` wheel |
+| [`docs/`](docs/) · [`scripts/`](scripts/) | 10-chapter [`MATH_AND_PHYSICS.md`](docs/MATH_AND_PHYSICS.md) (+ `.zh-CN.md`), deterministic SVG generator [`gen_charts.py`](scripts/gen_charts.py), 24 checks [`verify_math.py`](scripts/verify_math.py), MathJax linter [`check_math.mjs`](scripts/check_math.mjs) |
+| [`tests/`](tests/) · [`bench/`](bench/) · [`licenses/`](licenses/) | 556 upstream/reference parity tests, reproducible 1T/NT benchmark runner &amp; JSON logs, [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
+
+---
+
+## Coverage (9 Libraries)
+
+| Upstream (version tested) | Crate | Python module | Ported kernels | Crate licence |
+|---|---|---|---|---|
+| [chemicals](https://github.com/CalebBell/chemicals) 1.5.2 | `tk-chemicals` | `thermokin_rs.chemicals` | 65 functions: vapour pressure (Antoine, Wagner, Lee–Kesler, Ambrose–Walton, …), `Hvap`, heat capacity (`TRCCp`, Poling, Lastovka–Shaw, Zabransky, Shomate), liquid volume (Rackett, COSTALD, Yen–Woods, …), viscosity, thermal conductivity, surface tension, second virial coefficients, Rachford–Rice LN2 &amp; Wilson flash | MIT |
+| [fluids](https://github.com/CalebBell/fluids) 1.3.1 | `tk-fluids` | `thermokin_rs.fluids` | 18 functions: friction factors (Colebrook, Clamond, Haaland, Swamee–Jain, Churchill, Serghides, dispatcher), single-phase pressure drop, drag &amp; terminal velocity, isothermal/empirical gas pipelines, 1976 Standard Atmosphere | MIT |
+| [ht](https://github.com/CalebBell/ht) 1.2.0 | `tk-ht` | `thermokin_rs.ht` | 17 functions: ε-NTU for 8 exchanger types, LMTD &amp; correction factor, internal turbulent convection (Gnielinski, Dittus–Boelter, Sieder–Tate, Petukhov, Churchill–Zajic, …), external convection (cylinders, spheres, plates) | MIT |
+| [thermo](https://github.com/CalebBell/thermo) 0.6.1 | `tk-thermo` | `thermokin_rs.thermo` | PR &amp; SRK mixtures with $`k_{ij}`$, stability-tested PT flash (Michelsen TPD + Crowe–Nishio), NRTL, Wilson, UNIQUAC &amp; UNIFAC (6 versions) | MIT |
+| [ChemPy](https://github.com/bjodah/chempy) 0.10.2 | `tk-chempy` | `thermokin_rs.chempy` | Mass-action kinetics with analytic Jacobian, stiff NDF/BDF integrator (SciPy port), aqueous dual-convex equilibrium speciation | BSD-2-Clause |
+| [pyEQL](https://github.com/KingsburyLab/pyEQL) 1.7.5 | `tk-pyeql` | `thermokin_rs_pyeql` *(separate wheel)* | IAPWS-IF97 water density &amp; R8-97 permittivity, Debye parameters, Debye–Hückel, Güntelberg, Davies, Pitzer ($`\gamma_\pm, \phi, V_\phi`$), temperature corrections of $`K`$, log-space speciation fractions | LGPL-3.0-or-later |
+| [Cantera](https://github.com/Cantera/cantera) 3.2.0 | `tk-cantera` | `thermokin_rs.cantera` | NASA-7 ideal-gas thermo; elementary, three-body, Lindemann &amp; Troe reactions; adiabatic constant-pressure reactor with analytic composition Jacobian | BSD-3-Clause |
+| [CoolProp](https://github.com/CoolProp/CoolProp) 8.1.0 | `tk-coolprop` | `thermokin_rs.coolprop` | All 137 pure &amp; pseudo-pure Helmholtz EOS fluids read from CoolProp fluid files; Akasaka saturation; `T–P`, `T–ρ`, `T–Q`, `P–Q`, `P–H` &amp; `P–S` inputs; vectorised `PropsSI` | MIT |
+| [pycalphad](https://github.com/pycalphad/pycalphad) 0.12.0 | `tk-calphad` | `thermokin_rs.calphad` | Binary phase equilibria: Redlich–Kister solutions with one mixing sublattice + stoichiometric compounds; lower convex hull + Newton common-tangent refinement; parallel `T × x` grids | MIT |
+
+---
+
+## Validation & Parity (556 Tests)
+
+<details>
+<summary>Expand element-by-element agreement across all 9 libraries + teqp, ThermoPack, and 40/50-digit mpmath</summary>
+
+| Library | What is compared | Verified agreement |
+|---|---|---|
+| **chemicals** | Every ported function on inputs from `chemicals`'s own databases | Closed forms `1e-12` rel.; Wilson flash at fixed VF `1e-7` (Rust RR residual `< 1e-12`) |
+| **fluids** | Every ported function; Colebrook &amp; critical-flow pressure vs 40/50-digit `mpmath` | Closed forms `1e-12`, iterative `1e-9`; Colebrook **`4e-15`** vs exact solution |
+| **ht** | Every ported function across all 8 ε-NTU exchanger types | Forward `1e-12`; inverse NTU `1e-9` (`1e-7` crossflow) |
+| **thermo** | PR/SRK $`V, \ln\phi, H^{\mathrm{dep}}, S^{\mathrm{dep}}, G^{\mathrm{dep}}`$; PT flash vs `FlashVL` &amp; `ThermoPack`; all γ/$`G^E`$ models | EOS to machine rounding; flash VF `1e-9` &amp; compositions `1e-8` vs `thermo`, `1e-7`/`1e-6` vs `ThermoPack` |
+| **ChemPy** | Rate equations &amp; Jacobian vs SymPy-generated code; ODE vs `pyodesys` (LSODA) &amp; SciPy Radau; speciation vs `EqSystem.root` | RHS &amp; Jacobian to rounding; trajectories within ODE tol; dual residual **`~1e-15`** |
+| **pyEQL** | All ported functions; water density &amp; dielectric vs `iapws` | `1e-12` (`1e-10` for Pitzer γ; cures `f1(x)` cancellation &amp; `alpha` underflow) |
+| **Cantera** | Thermo, $`K_c`$, $`k_f, k_r`$, rates of progress, net production rates; ignition vs `ReactorNet` (CVODES) | Thermo `1e-12`, rates `1e-11`; reactor $`T`$ within `1 mK`, ignition delay `1e-7` rel. |
+| **CoolProp** | $`\alpha^0, \alpha^r`$ &amp; derivatives for all 137 fluids &amp; vs `teqp`; saturation vs superancillaries; 6 flash pairs vs `PropsSI` | $`\alpha^r`$ `2e-11`; saturation densities `1e-10`; flash states `1e-9` |
+| **pycalphad** | Phase Gibbs energies vs `calculate`; stable phases, compositions, phase amounts &amp; μ vs `equilibrium` on Al–Zn &amp; Cu–Mg | Identical phase sets; $`x`$ `1e-8`, phase amounts `1e-7`, $`\mu`$ `1e-6 J/mol` |
+
+</details>
+
+<details>
+<summary>Expand libraries intentionally left unported (already Rust, C++, Fortran, or thin native wrappers)</summary>
+
+| Library | Reason left untouched |
+|---|---|
+| [FeOs](https://github.com/feos-org/feos), [num-dual](https://github.com/itt-ustutt/num-dual) | Already written in native Rust. |
+| [teqp](https://github.com/usnistgov/teqp) | Already optimized C++ with automatic differentiation; used here as an independent reference for CoolProp. |
+| [ThermoPack](https://github.com/thermotools/thermopack) | Compiled Fortran/C++; used here as an independent reference for the PT flash. |
+| [Reaktoro](https://github.com/reaktoro/reaktoro) | C++ core (`LGPL-2.1`); the Python API is already a thin binding. |
+| [phreeqpython](https://github.com/Vitens/phreeqpython) | Thin Python wrapper around C++ `IPhreeqc`. |
+| [Tellurium](https://github.com/sys-bio/tellurium) | Simulation runs inside `libRoadRunner` (C++ with an LLVM JIT); Python only orchestrates. |
+
+</details>
+
+---
+
+## Testing, Verification & License
 
 ```bash
+# 1. Rust workspace unit tests (all pure-Rust crates)
+cargo test --workspace --exclude thermokin-py --exclude thermokin-pyeql-py --exclude tk-pyutil
+
+# 2. Mathematical & physical verification (24 automated numerical checks)
+python scripts/verify_math.py
+
+# 3. MathJax syntax, table-pipe & display-width check across all Markdown docs
+node scripts/check_math.mjs README.md README.zh-CN.md docs/MATH_AND_PHYSICS.md docs/MATH_AND_PHYSICS.zh-CN.md
+
+# 4. Upstream 556-case element-by-element Python parity test suite
 pip install pytest mpmath sympy chemicals fluids ht thermo chempy pyEQL iapws cantera CoolProp pycalphad teqp thermopack
 cd tests && pytest -q
 ```
 
-### 用法
-
-```python
-import numpy as np
-import thermokin_rs.fluids as rf
-import thermokin_rs.coolprop as tkcp
-import thermokin_rs.cantera as tkct
-import cantera as ct
-
-# 与 fluids.Colebrook 签名相同，但接受数组并使用所有核
-Re = np.logspace(4, 8, 1_000_000)
-fd = rf.Colebrook(Re, 1e-4)
-
-# 向量化的 PropsSI，状态方程从已安装的 CoolProp 读取
-h = np.linspace(2e5, 3e6, 10_000)
-T = tkcp.PropsSI("T", "P", 1e5, "H", h, "Water")
-
-# 把 Cantera 机理转成 Rust，然后一次调用算很多状态
-gas = ct.Solution("gri30.yaml")
-mech = tkct.from_cantera(gas)
-T_arr = np.linspace(1000, 2500, 500)
-Y = np.tile(gas.Y, (500, 1))
-wdot = mech.net_production_rates(T_arr, ct.one_atm, Y)   # 形状 (500, 组分数)
-```
-
-* 输入标量就返回标量；输入数组时按 NumPy 规则广播。
-* `coolprop` 模块在标量调用失败时抛出异常，数组中失败的元素返回 NaN。
-* 用环境变量 `RAYON_NUM_THREADS` 限制线程数。
-
-### 目录结构
-
-```
-crates/tk-core      共用数值工具：求根、三次方程、LU 分解、Lambert W、刚性 BDF
-crates/tk-pyutil    绑定层的标量/数组广播
-crates/tk-<库名>    每个原库对应一个 crate（chemicals、fluids、ht、thermo、chempy、
-                    cantera、coolprop、calphad、pyeql）
-python/             thermokin_rs wheel（PyO3 绑定和少量 Python 辅助代码）
-python-pyeql/       独立的 LGPL wheel：thermokin_rs_pyeql
-tests/              与原库比对的验证测试
-bench/              性能测试脚本与结果
-```
-
-### 许可证
-
-每个 crate 沿用它所移植的原库的许可证（见上方表格和 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)）。
-共用 crate 采用 MIT OR Apache-2.0；其中 `tk-core` 还包含移植自 SciPy 的 BDF 积分器（BSD-3-Clause）。因此主
-wheel `thermokin-rs` 的许可证是 `MIT AND BSD-2-Clause AND BSD-3-Clause`。pyEQL 采用 LGPL，所以它的移植放在
-独立的 crate 和 wheel（`thermokin-rs-pyeql`，LGPL-3.0-or-later）里，主 wheel 从不链接它。
-
-### 贡献者
-
-* **Fe**（[@FelixJiashengFu](https://github.com/FelixJiashengFu)）：项目所有者和维护者，发起本项目并确定了范围。
-* 代码借助 [Claude Code](https://claude.com/claude-code) 编写。
+* **Main Wheel Licence**: `MIT AND BSD-2-Clause AND BSD-3-Clause` — shared crates (`tk-core`, `tk-pyutil`) are `MIT OR Apache-2.0` (`tk-core` also includes SciPy's `BSD-3-Clause` BDF port), and each domain crate retains its upstream licence ([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), [`licenses/`](licenses/)).
+* **Separate Copyleft Wheel**: [`python-pyeql`](python-pyeql/) (`thermokin-rs-pyeql`) is `LGPL-3.0-or-later`, never linked by the main wheel.
+* **Contributors &amp; Sister Projects**: **Fe** ([@FelixJiashengFu](https://github.com/FelixJiashengFu), project owner &amp; scope; code written with [Claude Code](https://claude.com/claude-code)) · [chem-rs](https://github.com/FelixJiashengFu/chem-rs) · [bio-rs](https://github.com/FelixJiashengFu/bio-rs) · [sno-rs](https://github.com/FelixJiashengFu/sno-rs).

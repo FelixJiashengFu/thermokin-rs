@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 796" role="img" aria-label="Full 15-Benchmark Panorama: Rust ×1 &amp; 4-Core Rayon ×N (log₁₀ scale)">
+  <title>Full 15-Benchmark Panorama: Rust ×1 &amp; 4-Core Rayon ×N (log₁₀ scale)</title>
+  <defs>
+    <linearGradient id="b-grad-n" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c2410c"/>
+      <stop offset="65%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="b-grad-1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif">
+    <rect width="1160" height="796" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="30" y="38" fill="#0f172a" font-size="17" font-weight="800">Full 15-Benchmark Panorama: Rust ×1 &amp; 4-Core Rayon ×N (log₁₀ scale)</text>
+    <text x="30" y="59" fill="#475569" font-size="11.8">4-core Linux x86-64 · Python 3.13.18 · Min of 3 interleaved rounds · Amber = Rust ×4 (Rayon), Cyan = Rust ×1</text>
+    <!-- Legend -->
+    <rect x="860" y="25" width="12" height="12" rx="3" fill="#f97316"/>
+    <text x="877" y="35" fill="#334155" font-size="11">Rust ×4 (Rayon)</text>
+    <rect x="985" y="25" width="12" height="12" rx="3" fill="#0ea5e9"/>
+    <text x="1002" y="35" fill="#334155" font-size="11">Rust ×1</text>
+    <polygon points="1064,25 1070,31 1064,37 1058,31" fill="#7c3aed"/>
+    <text x="1076" y="35" fill="#334155" font-size="11">numba</text>
+
+    <line x1="415.3" y1="86" x2="415.3" y2="770" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3 3"/>
+    <text x="415.3" y="80" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">0.5×</text>
+    <line x1="447.3" y1="86" x2="447.3" y2="770" stroke="#475569" stroke-width="1.4" />
+    <text x="447.3" y="80" text-anchor="middle" fill="#0f172a" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700">1×</text>
+    <line x1="553.4" y1="86" x2="553.4" y2="770" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3 3"/>
+    <text x="553.4" y="80" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">10×</text>
+    <line x1="659.6" y1="86" x2="659.6" y2="770" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3 3"/>
+    <text x="659.6" y="80" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">100×</text>
+    <line x1="765.8" y1="86" x2="765.8" y2="770" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3 3"/>
+    <text x="765.8" y="80" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">1000×</text>
+    <line x1="823.6" y1="86" x2="823.6" y2="770" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3 3"/>
+    <text x="823.6" y="80" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">3.5k×</text>
+    <rect x="28" y="98" width="1104" height="24" rx="6" fill="#f1f5f9"/>
+    <text x="40" y="114" fill="#0f172a" font-size="11.5" font-weight="700">Electrolytes, Speciation &amp; Stiff Kinetics</text>
+    <text x="36" y="144" fill="#1e293b" font-size="11.6" font-weight="500">pyEQL · Pitzer γ± (2k solutions)</text>
+    <rect x="346" y="132" width="46" height="16" rx="4" fill="#ede9fe" stroke="#8b5cf6" stroke-width="0.8"/>
+    <text x="369" y="143" text-anchor="middle" fill="#5b21b6" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700">LGPL-3</text>
+    <rect x="405.0" y="131" width="435.0" height="18" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7"/>
+    <rect x="447.3" y="132" width="374.9" height="10" rx="2.5" fill="url(#b-grad-n)"/>
+    <rect x="447.3" y="143" width="374.4" height="5" rx="2" fill="url(#b-grad-1)"/>
+    <text x="854" y="144" fill="#475569" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">3.30 s → 972 µs</text>
+    <rect x="986" y="131" width="58" height="19" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.9"/>
+    <text x="1015" y="144" text-anchor="middle" fill="#0369a1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.3" font-weight="700">3,361×</text>
+    <rect x="1052" y="131" width="78" height="19" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+    <text x="1091" y="144" text-anchor="middle" fill="#c2410c" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.6" font-weight="800">3,394×</text>
+    <text x="36" y="178" fill="#1e293b" font-size="11.6" font-weight="500">ChemPy · Carbonate speciation (40 pts)</text>
+    <rect x="405.0" y="165" width="435.0" height="18" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7"/>
+    <rect x="447.3" y="166" width="343.1" height="10" rx="2.5" fill="url(#b-grad-n)"/>
+    <rect x="447.3" y="177" width="299.8" height="5" rx="2" fill="url(#b-grad-1)"/>
+    <text x="854" y="178" fill="#475569" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">339 ms → 199 µs</text>
+    <rect x="986" y="165" width="58" height="19" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.9"/>
+    <text x="1015" y="178" text-anchor="middle" fill="#0369a1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.3" font-weight="700">667×</text>
+    <rect x="1052" y="165" width="78" height="19" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+    <text x="1091" y="178" text-anchor="middle" fill="#c2410c" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.6" font-weight="800">1,703×</text>
+    <text x="36" y="212" fill="#1e293b" font-size="11.6" font-weight="500">ChemPy · Fenton stiff BDF (1000 s × 8)</text>
+    <rect x="405.0" y="199" width="435.0" height="18" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7"/>
+    <rect x="447.3" y="200" width="269.8" height="10" rx="2.5" fill="url(#b-grad-n)"/>
+    <rect x="447.3" y="211" width="211.9" height="5" rx="2" fill="url(#b-grad-1)"/>
+    <text x="854" y="212" fill="#475569" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">1.04 s → 3.00 ms</text>
+    <rect x="986" y="199" width="58" height="19" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.9"/>
+    <text x="1015" y="212" text-anchor="middle" fill="#0369a1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.3" font-weight="700">99.0×</text>
+    <rect x="1052" y="199" width="78" height="19" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+    <text x="1091" y="212" text-anchor="middle" fill="#c2410c" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.6" font-weight="800">348×</text>
+    <rect x="28" y="244" width="1104" height="24" rx="6" fill="#f1f5f9"/>
+    <text x="40" y="260" fill="#0f172a" font-size="11.5" font-weight="700">Phase Equilibria &amp; Activity Coefficients</text>
+    <text x="36" y="290" fill="#1e293b" font-size="11.6" font-weight="500">pycalphad · Al–Zn convex hull (12×45)</text>
+    <rect x="405.0" y="277" width="435.0" height="18" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7"/>
+    <rect x="447.3" y="278" width="312.0" height="10" rx="2.5" fill="url(#b-grad-n)"/>
+    <rect x="447.3" y="289" width="277.4" height="5" rx="2" fill="url(#b-grad-1)"/>
+    <text x="854" y="290" fill="#475569" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">353 ms → 407 µs</text>
+    <rect x="986" y="277" width="58" height="19" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.9"/>
+    <text x="1015" y="290" text-anchor="middle" fill="#0369a1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.3" font-weight="700">410×</text>
+    <rect x="1052" y="277" width="78" height="19" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+    <text x="1091" y="290" text-anchor="middle" fill="#c2410c" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.6" font-weight="800">867×</text>
+    <text x="36" y="324" fill="#1e293b" font-size="11.6" font-weight="500">thermo · Dortmund UNIFAC γ (5k comp.)</text>
+    <rect x="405.0" y="311" width="435.0" height="18" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7"/>
+    <rect x="447.3" y="312" width="238.5" height="10" rx="2.5" fill="url(#b-grad-n)"/>
+    <rect x="447.3" y="323" width="182.8" height="5" rx="2" fill="url(#b-grad-1)"/>
+    <text x="854" y="324" fill="#475569" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">245 ms → 1.39 ms</text>
+    <rect x="986" y="311" width="58" height="19" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.9"/>
+    <text x="1015" y="324" text-anchor="middle" fill="#0369a1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.3" font-weight="700">52.6×</text>
+    <rect x="1052" y="311" width="78" height="19" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+    <text x="1091" y="324" text-anchor="middle" fill="#c2410c" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.6" font-weight="800">176×</text>
+    <text x="36" y="358" fill="#1e293b" font-size="11.6" font-weight="500">thermo · PR 8-comp flash (200 T,P)</text>
+    <rect x="405.0" y="345" width="435.0" height="18" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7"/>
+    <rect x="447.3" y="346" width="234.3" height="10" rx="2.5" fill="url(#b-grad-n)"/>
+    <rect x="447.3" y="357" width="187.0" height="5" rx="2" fill="url(#b-grad-1)"/>
+    <text x="854" y="358" fill="#475569" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">323 ms → 2.01 ms</text>
+    <rect x="986" y="345" width="58" height="19" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.9"/>
+    <text x="1015" y="358" text-anchor="middle" fill="#0369a1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.3" font-weight="700">57.8×</text>
+    <rect x="1052" y="345" width="78" height="19" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+    <text x="1091" y="358" text-anchor="middle" fill="#c2410c" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.6" font-weight="800">161×</text>
+    <rect x="28" y="390" width="1104" height="24" rx="6" fill="#f1f5f9"/>
+    <text x="40" y="406" fill="#0f172a" font-size="11.5" font-weight="700">Thermophysical Properties, Fluids &amp; Heat Transfer</text>
+    <text x="36" y="436" fill="#1e293b" font-size="11.6" font-weight="500">fluids · Colebrook fD (100k, numba 126×)</text>
+    <rect x="405.0" y="423" width="435.0" height="18" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7"/>
+    <rect x="447.3" y="424" width="254.9" height="10" rx="2.5" fill="url(#b-grad-n)"/>
+    <rect x="447.3" y="435" width="194.8" height="5" rx="2" fill="url(#b-grad-1)"/>
+    <polygon points="670.4,426.5 675.9,432 670.4,437.5 664.9,432" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+    <text x="854" y="436" fill="#475569" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">357 ms → 1.42 ms</text>
+    <rect x="986" y="423" width="58" height="19" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.9"/>
+    <text x="1015" y="436" text-anchor="middle" fill="#0369a1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.3" font-weight="700">68.3×</text>
+    <rect x="1052" y="423" width="78" height="19" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+    <text x="1091" y="436" text-anchor="middle" fill="#c2410c" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.6" font-weight="800">251×</text>
+    <text x="36" y="470" fill="#1e293b" font-size="11.6" font-weight="500">chemicals · Lee–Kesler Psat (100k)</text>
+    <rect x="405.0" y="457" width="435.0" height="18" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7"/>
+    <rect x="447.3" y="458" width="237.0" height="10" rx="2.5" fill="url(#b-grad-n)"/>
+    <rect x="447.3" y="469" width="186.1" height="5" rx="2" fill="url(#b-grad-1)"/>
+    <text x="854" y="470" fill="#475569" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">101 ms → 592 µs</text>
+    <rect x="986" y="457" width="58" height="19" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.9"/>
+    <text x="1015" y="470" text-anchor="middle" fill="#0369a1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.3" font-weight="700">56.6×</text>
+    <rect x="1052" y="457" width="78" height="19" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+    <text x="1091" y="470" text-anchor="middle" fill="#c2410c" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.6" font-weight="800">171×</text>
+    <text x="36" y="504" fill="#1e293b" font-size="11.6" font-weight="500">chemicals · COSTALD Vliq (100k)</text>
+    <rect x="405.0" y="491" width="435.0" height="18" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7"/>
+    <rect x="447.3" y="492" width="236.0" height="10" rx="2.5" fill="url(#b-grad-n)"/>
+    <rect x="447.3" y="503" width="181.8" height="5" rx="2" fill="url(#b-grad-1)"/>
+    <text x="854" y="504" fill="#475569" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">127 ms → 757 µs</text>
+    <rect x="986" y="491" width="58" height="19" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.9"/>
+    <text x="1015" y="504" text-anchor="middle" fill="#0369a1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.3" font-weight="700">51.6×</text>
+    <rect x="1052" y="491" width="78" height="19" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+    <text x="1091" y="504" text-anchor="middle" fill="#c2410c" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.6" font-weight="800">167×</text>
+    <text x="36" y="538" fill="#1e293b" font-size="11.6" font-weight="500">ht · Gnielinski Nu (100k)</text>
+    <rect x="405.0" y="525" width="435.0" height="18" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7"/>
+    <rect x="447.3" y="526" width="224.4" height="10" rx="2.5" fill="url(#b-grad-n)"/>
+    <rect x="447.3" y="537" width="162.5" height="5" rx="2" fill="url(#b-grad-1)"/>
+    <text x="854" y="538" fill="#475569" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">69.4 ms → 534 µs</text>
+    <rect x="986" y="525" width="58" height="19" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.9"/>
+    <text x="1015" y="538" text-anchor="middle" fill="#0369a1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.3" font-weight="700">33.9×</text>
+    <rect x="1052" y="525" width="78" height="19" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+    <text x="1091" y="538" text-anchor="middle" fill="#c2410c" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.6" font-weight="800">130×</text>
+    <rect x="28" y="570" width="1104" height="24" rx="6" fill="#f1f5f9"/>
+    <text x="40" y="586" fill="#0f172a" font-size="11.5" font-weight="700">C++ Native Engines Accelerated Across Cores (Cantera &amp; CoolProp)</text>
+    <text x="36" y="616" fill="#1e293b" font-size="11.6" font-weight="500">CoolProp · Water T(p,h) flash (5k)</text>
+    <rect x="405.0" y="603" width="435.0" height="18" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7"/>
+    <rect x="447.3" y="604" width="140.8" height="10" rx="2.5" fill="url(#b-grad-n)"/>
+    <rect x="447.3" y="615" width="79.8" height="5" rx="2" fill="url(#b-grad-1)"/>
+    <text x="854" y="616" fill="#475569" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">211 ms → 9.95 ms</text>
+    <rect x="986" y="603" width="58" height="19" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.9"/>
+    <text x="1015" y="616" text-anchor="middle" fill="#0369a1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.3" font-weight="700">5.64×</text>
+    <rect x="1052" y="603" width="78" height="19" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+    <text x="1091" y="616" text-anchor="middle" fill="#c2410c" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.6" font-weight="800">21.2×</text>
+    <text x="36" y="650" fill="#1e293b" font-size="11.6" font-weight="500">CoolProp · Water h(T,p) 1-phase (5k)</text>
+    <rect x="405.0" y="637" width="435.0" height="18" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7"/>
+    <rect x="447.3" y="638" width="115.9" height="10" rx="2.5" fill="url(#b-grad-n)"/>
+    <rect x="447.3" y="649" width="54.5" height="5" rx="2" fill="url(#b-grad-1)"/>
+    <text x="854" y="650" fill="#475569" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">62.4 ms → 5.06 ms</text>
+    <rect x="986" y="637" width="58" height="19" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.9"/>
+    <text x="1015" y="650" text-anchor="middle" fill="#0369a1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.3" font-weight="700">3.26×</text>
+    <rect x="1052" y="637" width="78" height="19" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+    <text x="1091" y="650" text-anchor="middle" fill="#c2410c" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.6" font-weight="800">12.3×</text>
+    <text x="36" y="684" fill="#1e293b" font-size="11.6" font-weight="500">Cantera · H₂/O₂ ignition (8 runs)</text>
+    <rect x="405.0" y="671" width="435.0" height="18" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7"/>
+    <rect x="447.3" y="672" width="69.4" height="10" rx="2.5" fill="url(#b-grad-n)"/>
+    <rect x="447.3" y="683" width="6.6" height="5" rx="2" fill="url(#b-grad-1)"/>
+    <text x="854" y="684" fill="#475569" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">45.8 ms → 10.1 ms</text>
+    <rect x="986" y="671" width="58" height="19" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.9"/>
+    <text x="1015" y="684" text-anchor="middle" fill="#0369a1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.3" font-weight="700">1.15×</text>
+    <rect x="1052" y="671" width="78" height="19" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+    <text x="1091" y="684" text-anchor="middle" fill="#c2410c" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.6" font-weight="800">4.51×</text>
+    <text x="36" y="718" fill="#1e293b" font-size="11.6" font-weight="500">Cantera · GRI-Mech 3.0 rates (2k)</text>
+    <rect x="405.0" y="705" width="435.0" height="18" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7"/>
+    <rect x="447.3" y="706" width="57.3" height="10" rx="2.5" fill="url(#b-grad-n)"/>
+    <rect x="447.3" y="717" width="2.0" height="5" rx="2" fill="url(#b-grad-1)"/>
+    <text x="854" y="718" fill="#475569" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">22.1 ms → 6.37 ms</text>
+    <rect x="986" y="705" width="58" height="19" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.9"/>
+    <text x="1015" y="718" text-anchor="middle" fill="#0369a1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.3" font-weight="700">1.04×</text>
+    <rect x="1052" y="705" width="78" height="19" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+    <text x="1091" y="718" text-anchor="middle" fill="#c2410c" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.6" font-weight="800">3.47×</text>
+    <text x="36" y="752" fill="#1e293b" font-size="11.6" font-weight="500">CoolProp · R134a Psat (5k; ×1=0.53×)</text>
+    <rect x="405.0" y="739" width="435.0" height="18" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7"/>
+    <rect x="447.3" y="740" width="27.7" height="10" rx="2.5" fill="url(#b-grad-n)"/>
+    <rect x="418.2" y="751" width="29.0" height="5" rx="2" fill="#dc2626"/>
+    <text x="854" y="752" fill="#475569" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">3.07 ms → 1.68 ms</text>
+    <rect x="986" y="739" width="58" height="19" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.9"/>
+    <text x="1015" y="752" text-anchor="middle" fill="#0369a1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.3" font-weight="700">0.53×</text>
+    <rect x="1052" y="739" width="78" height="19" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+    <text x="1091" y="752" text-anchor="middle" fill="#c2410c" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.6" font-weight="800">1.82×</text>
+  </g>
+</svg>

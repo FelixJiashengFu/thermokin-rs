@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" role="img" aria-label="实测加速倍数（对数坐标）">
+  <title>实测加速倍数（对数坐标）</title>
+  <defs>
+    <linearGradient id="bg-hero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="56%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="glow-cryo" cx="0.16" cy="0.14" r="0.62">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-flame" cx="0.86" cy="0.82" r="0.60">
+      <stop offset="0%" stop-color="#ea580c" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar-rustn" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c2410c"/>
+      <stop offset="60%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="bar-rust1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <clipPath id="hero-clip"><rect width="1160" height="660" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#hero-clip)" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif">
+    <rect width="1160" height="660" fill="url(#bg-hero)"/>
+    <rect width="1160" height="660" fill="url(#glow-cryo)"/>
+    <rect width="1160" height="660" fill="url(#glow-flame)"/>
+
+    <!-- LEFT PANEL -->
+    <rect x="28" y="28" width="686" height="604" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <path d="M28 44 a16 16 0 0 1 16 -16 h654 a16 16 0 0 1 16 16 v28 h-686 z" fill="#162033"/>
+    <line x1="28" y1="72" x2="714" y2="72" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="50" cy="50" r="5.5" fill="#ef4444" fill-opacity="0.85"/>
+    <circle cx="68" cy="50" r="5.5" fill="#f59e0b" fill-opacity="0.85"/>
+    <circle cx="86" cy="50" r="5.5" fill="#10b981" fill-opacity="0.85"/>
+    <text x="108" y="55" fill="#f1f5f9" font-size="13.2" font-weight="700">实测加速倍数（对数坐标）</text>
+
+    <!-- Legend -->
+    <rect x="466" y="45" width="10" height="10" rx="2.5" fill="#f97316"/>
+    <text x="481" y="54" fill="#cbd5e1" font-size="10.8">Rust ×4 (Rayon)</text>
+    <rect x="594" y="45" width="10" height="10" rx="2.5" fill="#38bdf8"/>
+    <text x="609" y="54" fill="#cbd5e1" font-size="10.8">Rust ×1</text>
+
+    <text x="48" y="95" fill="#94a3b8" font-size="11.2">对照未修改上游库 · 3 轮交替测试最小值 · 左侧为 1× 基线</text>
+
+    <line x1="264.0" y1="118" x2="264.0" y2="512" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="264.0" y="113" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10">1×</text>
+    <line x1="331.6" y1="118" x2="331.6" y2="512" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="331.6" y="113" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10">10×</text>
+    <line x1="399.2" y1="118" x2="399.2" y2="512" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="399.2" y="113" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10">100×</text>
+    <line x1="466.8" y1="118" x2="466.8" y2="512" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="466.8" y="113" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10">1000×</text>
+    <line x1="503.5" y1="118" x2="503.5" y2="512" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="503.5" y="113" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10">3.5k×</text>
+    <text x="46" y="145.0" fill="#e2e8f0" font-size="11.8" font-weight="500">pyEQL · Pitzer 活度系数 (2千)</text>
+    <rect x="264.0" y="132.0" width="250.0" height="17" rx="4" fill="#1e293b" fill-opacity="0.5"/>
+    <rect x="264.0" y="132.0" width="238.6" height="10" rx="3" fill="url(#bar-rustn)"/>
+    <rect x="264.0" y="143.5" width="238.3" height="5.5" rx="2.5" fill="url(#bar-rust1)"/>
+    <text x="524" y="145.0" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">3.30 s → 972 µs</text>
+    <rect x="634" y="131.0" width="64" height="20" rx="5.5" fill="#431407" stroke="#f97316" stroke-opacity="0.72" stroke-width="1"/>
+    <text x="666" y="144.8" text-anchor="middle" fill="#fed7aa" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">3,394×</text>
+    <text x="46" y="183.0" fill="#e2e8f0" font-size="11.8" font-weight="500">ChemPy · 碳酸盐形态平衡</text>
+    <rect x="264.0" y="170.0" width="250.0" height="17" rx="4" fill="#1e293b" fill-opacity="0.5"/>
+    <rect x="264.0" y="170.0" width="218.4" height="10" rx="3" fill="url(#bar-rustn)"/>
+    <rect x="264.0" y="181.5" width="190.9" height="5.5" rx="2.5" fill="url(#bar-rust1)"/>
+    <text x="524" y="183.0" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">339 ms → 199 µs</text>
+    <rect x="634" y="169.0" width="64" height="20" rx="5.5" fill="#431407" stroke="#f97316" stroke-opacity="0.72" stroke-width="1"/>
+    <text x="666" y="182.8" text-anchor="middle" fill="#fed7aa" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">1,703×</text>
+    <text x="46" y="221.0" fill="#e2e8f0" font-size="11.8" font-weight="500">pycalphad · Al–Zn 相图网格</text>
+    <rect x="264.0" y="208.0" width="250.0" height="17" rx="4" fill="#1e293b" fill-opacity="0.5"/>
+    <rect x="264.0" y="208.0" width="198.6" height="10" rx="3" fill="url(#bar-rustn)"/>
+    <rect x="264.0" y="219.5" width="176.6" height="5.5" rx="2.5" fill="url(#bar-rust1)"/>
+    <text x="524" y="221.0" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">353 ms → 407 µs</text>
+    <rect x="634" y="207.0" width="64" height="20" rx="5.5" fill="#431407" stroke="#f97316" stroke-opacity="0.72" stroke-width="1"/>
+    <text x="666" y="220.8" text-anchor="middle" fill="#fed7aa" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">867×</text>
+    <text x="46" y="259.0" fill="#e2e8f0" font-size="11.8" font-weight="500">ChemPy · Fenton 刚性 BDF</text>
+    <rect x="264.0" y="246.0" width="250.0" height="17" rx="4" fill="#1e293b" fill-opacity="0.5"/>
+    <rect x="264.0" y="246.0" width="171.8" height="10" rx="3" fill="url(#bar-rustn)"/>
+    <rect x="264.0" y="257.5" width="134.9" height="5.5" rx="2.5" fill="url(#bar-rust1)"/>
+    <text x="524" y="259.0" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">1.04 s → 3.00 ms</text>
+    <rect x="634" y="245.0" width="64" height="20" rx="5.5" fill="#431407" stroke="#f97316" stroke-opacity="0.72" stroke-width="1"/>
+    <text x="666" y="258.8" text-anchor="middle" fill="#fed7aa" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">348×</text>
+    <text x="46" y="297.0" fill="#e2e8f0" font-size="11.8" font-weight="500">fluids · Colebrook 摩阻 (10万)</text>
+    <rect x="264.0" y="284.0" width="250.0" height="17" rx="4" fill="#1e293b" fill-opacity="0.5"/>
+    <rect x="264.0" y="284.0" width="162.2" height="10" rx="3" fill="url(#bar-rustn)"/>
+    <rect x="264.0" y="295.5" width="124.0" height="5.5" rx="2.5" fill="url(#bar-rust1)"/>
+    <text x="524" y="297.0" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">357 ms → 1.42 ms</text>
+    <rect x="634" y="283.0" width="64" height="20" rx="5.5" fill="#431407" stroke="#f97316" stroke-opacity="0.72" stroke-width="1"/>
+    <text x="666" y="296.8" text-anchor="middle" fill="#fed7aa" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">251×</text>
+    <text x="46" y="335.0" fill="#e2e8f0" font-size="11.8" font-weight="500">thermo · Dortmund UNIFAC</text>
+    <rect x="264.0" y="322.0" width="250.0" height="17" rx="4" fill="#1e293b" fill-opacity="0.5"/>
+    <rect x="264.0" y="322.0" width="151.8" height="10" rx="3" fill="url(#bar-rustn)"/>
+    <rect x="264.0" y="333.5" width="116.3" height="5.5" rx="2.5" fill="url(#bar-rust1)"/>
+    <text x="524" y="335.0" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">245 ms → 1.39 ms</text>
+    <rect x="634" y="321.0" width="64" height="20" rx="5.5" fill="#431407" stroke="#f97316" stroke-opacity="0.72" stroke-width="1"/>
+    <text x="666" y="334.8" text-anchor="middle" fill="#fed7aa" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">176×</text>
+    <text x="46" y="373.0" fill="#e2e8f0" font-size="11.8" font-weight="500">chemicals · Lee–Kesler 蒸气压</text>
+    <rect x="264.0" y="360.0" width="250.0" height="17" rx="4" fill="#1e293b" fill-opacity="0.5"/>
+    <rect x="264.0" y="360.0" width="150.8" height="10" rx="3" fill="url(#bar-rustn)"/>
+    <rect x="264.0" y="371.5" width="118.5" height="5.5" rx="2.5" fill="url(#bar-rust1)"/>
+    <text x="524" y="373.0" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">101 ms → 592 µs</text>
+    <rect x="634" y="359.0" width="64" height="20" rx="5.5" fill="#431407" stroke="#f97316" stroke-opacity="0.72" stroke-width="1"/>
+    <text x="666" y="372.8" text-anchor="middle" fill="#fed7aa" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">171×</text>
+    <text x="46" y="411.0" fill="#e2e8f0" font-size="11.8" font-weight="500">chemicals · COSTALD 液相体积</text>
+    <rect x="264.0" y="398.0" width="250.0" height="17" rx="4" fill="#1e293b" fill-opacity="0.5"/>
+    <rect x="264.0" y="398.0" width="150.3" height="10" rx="3" fill="url(#bar-rustn)"/>
+    <rect x="264.0" y="409.5" width="115.7" height="5.5" rx="2.5" fill="url(#bar-rust1)"/>
+    <text x="524" y="411.0" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">127 ms → 757 µs</text>
+    <rect x="634" y="397.0" width="64" height="20" rx="5.5" fill="#431407" stroke="#f97316" stroke-opacity="0.72" stroke-width="1"/>
+    <text x="666" y="410.8" text-anchor="middle" fill="#fed7aa" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">167×</text>
+    <text x="46" y="449.0" fill="#e2e8f0" font-size="11.8" font-weight="500">thermo · PR 8组分闪蒸</text>
+    <rect x="264.0" y="436.0" width="250.0" height="17" rx="4" fill="#1e293b" fill-opacity="0.5"/>
+    <rect x="264.0" y="436.0" width="149.1" height="10" rx="3" fill="url(#bar-rustn)"/>
+    <rect x="264.0" y="447.5" width="119.1" height="5.5" rx="2.5" fill="url(#bar-rust1)"/>
+    <text x="524" y="449.0" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">323 ms → 2.01 ms</text>
+    <rect x="634" y="435.0" width="64" height="20" rx="5.5" fill="#431407" stroke="#f97316" stroke-opacity="0.72" stroke-width="1"/>
+    <text x="666" y="448.8" text-anchor="middle" fill="#fed7aa" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">161×</text>
+    <text x="46" y="487.0" fill="#e2e8f0" font-size="11.8" font-weight="500">ht · Gnielinski 传热努塞尔数</text>
+    <rect x="264.0" y="474.0" width="250.0" height="17" rx="4" fill="#1e293b" fill-opacity="0.5"/>
+    <rect x="264.0" y="474.0" width="142.9" height="10" rx="3" fill="url(#bar-rustn)"/>
+    <rect x="264.0" y="485.5" width="103.4" height="5.5" rx="2.5" fill="url(#bar-rust1)"/>
+    <text x="524" y="487.0" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">69.4 ms → 534 µs</text>
+    <rect x="634" y="473.0" width="64" height="20" rx="5.5" fill="#431407" stroke="#f97316" stroke-opacity="0.72" stroke-width="1"/>
+    <text x="666" y="486.8" text-anchor="middle" fill="#fed7aa" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">130×</text>
+    <line x1="46" y1="524" x2="698" y2="524" stroke="#1e293b" stroke-width="1"/>
+    <rect x="46" y="538" width="122" height="72" rx="10" fill="#162033" stroke="#1e293b" stroke-width="1"/>
+    <text x="107" y="569" text-anchor="middle" fill="#f8fafc" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="17" font-weight="700">9</text>
+    <text x="107" y="594" text-anchor="middle" fill="#94a3b8" font-size="11">移植上游库</text>
+    <rect x="178" y="538" width="122" height="72" rx="10" fill="#162033" stroke="#1e293b" stroke-width="1"/>
+    <text x="239" y="569" text-anchor="middle" fill="#f8fafc" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="17" font-weight="700">11</text>
+    <text x="239" y="594" text-anchor="middle" fill="#94a3b8" font-size="11">Rust Crate</text>
+    <rect x="310" y="538" width="122" height="72" rx="10" fill="#162033" stroke="#1e293b" stroke-width="1"/>
+    <text x="371" y="569" text-anchor="middle" fill="#f8fafc" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="17" font-weight="700">137</text>
+    <text x="371" y="594" text-anchor="middle" fill="#94a3b8" font-size="11">Helmholtz 流体</text>
+    <rect x="442" y="538" width="122" height="72" rx="10" fill="#162033" stroke="#1e293b" stroke-width="1"/>
+    <text x="503" y="569" text-anchor="middle" fill="#f8fafc" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="17" font-weight="700">556</text>
+    <text x="503" y="594" text-anchor="middle" fill="#94a3b8" font-size="11">对拍测试集</text>
+    <rect x="574" y="538" width="122" height="72" rx="10" fill="#162033" stroke="#1e293b" stroke-width="1"/>
+    <text x="635" y="569" text-anchor="middle" fill="#f8fafc" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="17" font-weight="700">3,394×</text>
+    <text x="635" y="594" text-anchor="middle" fill="#94a3b8" font-size="11">最高加速比</text>
+    <!-- RIGHT TOP PANEL -->
+    <rect x="732" y="28" width="400" height="288" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <path d="M732 44 a16 16 0 0 1 16 -16 h368 a16 16 0 0 1 16 16 v26 h-400 z" fill="#162033"/>
+    <line x1="732" y1="70" x2="1132" y2="70" stroke="#1e293b" stroke-width="1"/>
+    <text x="750" y="54" fill="#f1f5f9" font-size="13.2" font-weight="700">零改动签名的 NumPy 并行热核</text>
+    <rect x="1038" y="38" width="78" height="22" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1"/>
+    <text x="1077" y="53" text-anchor="middle" fill="#bae6fd" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700">Rayon ×N</text>
+
+    <rect x="748" y="84" width="368" height="168" rx="10" fill="#020617" stroke="#1e293b" stroke-width="1"/>
+
+    <text x="758" y="109" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.3"><tspan fill="#f472b6">import </tspan><tspan fill="#e2e8f0">thermokin_rs </tspan><tspan fill="#f472b6">as </tspan><tspan fill="#e2e8f0">tk</tspan><tspan x="988" fill="#64748b"># 9库 无GIL并行</tspan></text>
+    <text x="758" y="134" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.0"><tspan fill="#e2e8f0">fd = tk.fluids.Colebrook(Re, 1e-4)</tspan><tspan x="988" fill="#64748b"># 251× (4e-15精度)</tspan></text>
+    <text x="758" y="159" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.0"><tspan fill="#e2e8f0">T  = tk.coolprop.PropsSI(&#x27;T&#x27;,&#x27;P&#x27;,p,&#x27;H&#x27;,h)</tspan><tspan x="988" fill="#64748b"># 21× T(p,h)闪蒸</tspan></text>
+    <text x="758" y="184" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.0"><tspan fill="#e2e8f0">w  = tk.cantera.from_cantera(gas)</tspan><tspan x="988" fill="#64748b"># 3.5× GRI-Mech</tspan></text>
+    <text x="758" y="209" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.0"><tspan fill="#e2e8f0">fl = tk.thermo.flash_tp(eos, T, P, z)</tspan><tspan x="988" fill="#64748b"># 161× TPD+LN2</tspan></text>
+    <text x="758" y="234" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="9.0"><tspan fill="#e2e8f0">eq = tk.calphad.equilibrium_grid(T, x)</tspan><tspan x="988" fill="#64748b"># 867× 凸包+公切线</tspan></text>
+    <rect x="748" y="266" width="118" height="34" rx="7" fill="#052e16" stroke="#22c55e" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="807" y="287" text-anchor="middle" fill="#86efac" font-size="10.5" font-weight="600">无 GIL Rayon 并行</text>
+    <rect x="873" y="266" width="118" height="34" rx="7" fill="#052e16" stroke="#22c55e" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="932" y="287" text-anchor="middle" fill="#86efac" font-size="10.5" font-weight="600">NumPy 广播语义</text>
+    <rect x="998" y="266" width="118" height="34" rx="7" fill="#052e16" stroke="#22c55e" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="1057" y="287" text-anchor="middle" fill="#86efac" font-size="10.5" font-weight="600">556 项上游对拍</text>
+    <!-- RIGHT BOTTOM PANEL -->
+    <rect x="732" y="332" width="400" height="300" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <path d="M732 348 a16 16 0 0 1 16 -16 h368 a16 16 0 0 1 16 16 v26 h-400 z" fill="#162033"/>
+    <line x1="732" y1="374" x2="1132" y2="374" stroke="#1e293b" stroke-width="1"/>
+    <text x="750" y="358" fill="#f1f5f9" font-size="13.2" font-weight="700">核心数理原理与数值加固</text>
+
+    <rect x="748" y="388" width="368" height="50" rx="9" fill="#162033" stroke="#1e293b" stroke-width="1"/>
+    <rect x="748" y="388" width="4" height="50" rx="2" fill="#38bdf8"/>
+    <text x="762" y="407" fill="#f1f5f9" font-size="11.2" font-weight="700">多参数 Helmholtz 与 Akasaka 饱和 · tk-coolprop</text>
+    <text x="762" y="426" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">p = ρRT(1 + δαʳ_δ),  J_L=J_V ∧ K_L=K_V</text>
+    <rect x="748" y="447" width="368" height="50" rx="9" fill="#162033" stroke="#1e293b" stroke-width="1"/>
+    <rect x="748" y="447" width="4" height="50" rx="2" fill="#f97316"/>
+    <text x="762" y="466" fill="#f1f5f9" font-size="11.2" font-weight="700">无消去 Colebrook · tk-fluids</text>
+    <text x="762" y="485" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">fD = (ln10/2)² / (x₂ − ln W₀(e^{x₁+x₂}))²</text>
+    <rect x="748" y="506" width="368" height="50" rx="9" fill="#162033" stroke="#1e293b" stroke-width="1"/>
+    <rect x="748" y="506" width="4" height="50" rx="2" fill="#14b8a6"/>
+    <text x="762" y="525" fill="#f1f5f9" font-size="11.2" font-weight="700">Gibbs 对偶严格凸规划 · tk-chempy</text>
+    <text x="762" y="544" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">∇²φ(λ) = A·diag(c)·Aᵀ ≻ 0  (res ~ 10⁻¹⁵)</text>
+    <rect x="748" y="565" width="368" height="50" rx="9" fill="#162033" stroke="#1e293b" stroke-width="1"/>
+    <rect x="748" y="565" width="4" height="50" rx="2" fill="#a78bfa"/>
+    <text x="762" y="584" fill="#f1f5f9" font-size="11.2" font-weight="700">CALPHAD 凸包与公切线牛顿 · tk-calphad</text>
+    <text x="762" y="603" fill="#cbd5e1" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="10.4">det J = G₁&#x27;&#x27;G₂&#x27;&#x27;(x₂−x₁) &gt; 0,  μ_A^α = μ_A^β</text>
+  </g>
+</svg>

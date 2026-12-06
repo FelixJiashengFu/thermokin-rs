@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="thermokin-rs">
+  <title>thermokin-rs</title>
+  <defs>
+    <linearGradient id="tk-tile" x1="0" y1="0" x2="0.22" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#070d19"/>
+    </linearGradient>
+    <radialGradient id="tk-glow-flame" cx="0.78" cy="0.22" r="0.68">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#ea580c" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#070d19" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tk-glow-cryo" cx="0.24" cy="0.78" r="0.65">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#070d19" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tk-dome-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="tk-dome-stroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="tk-kinetic-arc" x1="258" y1="762" x2="846" y2="342" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="52%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded squircle tile matching the *-rs family -->
+  <rect x="48" y="48" width="928" height="928" rx="212" fill="url(#tk-tile)"/>
+  <rect x="48" y="48" width="928" height="928" rx="212" fill="url(#tk-glow-flame)"/>
+  <rect x="48" y="48" width="928" height="928" rx="212" fill="url(#tk-glow-cryo)"/>
+  <rect x="52" y="52" width="920" height="920" rx="208" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="5"/>
+
+  <!-- Subtle concentric orbital reference circle at (512, 512), r=358 -->
+  <circle cx="512" cy="512" r="358" fill="none" stroke="#38bdf8" stroke-opacity="0.13" stroke-width="14" stroke-dasharray="22 24"/>
+
+  <!-- Compact centered phase coexistence dome (stays cleanly inside orbital circle) -->
+  <line x1="262" y1="688" x2="762" y2="688" stroke="#94a3b8" stroke-opacity="0.32" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 284 688 C 314 494, 386 350, 512 350 C 638 350, 710 494, 740 688 Z"
+        fill="url(#tk-dome-fill)"/>
+  <path d="M 284 688 C 314 494, 386 350, 512 350 C 638 350, 710 494, 740 688"
+        fill="none" stroke="url(#tk-dome-stroke)" stroke-width="34" stroke-linecap="round"/>
+  <path d="M 362 688 C 384 544, 434 416, 512 416 C 590 416, 640 544, 662 688"
+        fill="none" stroke="#7dd3fc" stroke-opacity="0.58" stroke-width="18" stroke-dasharray="22 20" stroke-linecap="round"/>
+
+  <!-- Isobaric Maxwell tie-line / common tangent inside dome -->
+  <line x1="316" y1="538" x2="708" y2="538" stroke="#f8fafc" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="316" cy="538" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="14"/>
+  <circle cx="708" cy="538" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="14"/>
+
+  <!-- Critical point (Tc, rho_c) beacon -->
+  <circle cx="512" cy="350" r="46" fill="#38bdf8" fill-opacity="0.28"/>
+  <circle cx="512" cy="350" r="24" fill="#f8fafc" stroke="#38bdf8" stroke-width="12"/>
+
+  <!-- Exact concentric kinetic acceleration arc around (512, 512), r=358:
+       from 135 deg (258.9, 765.1) CCW to -22 deg (843.9, 377.9), span 157 deg (< 180, no rescaling!).
+       Tangent at -22 deg CCW = (-sin(-22) no, (sin(-22), -cos(-22))) = (-0.3746, -0.9272);
+       Tip at +94 px along tangent from arc end = (808.7, 290.7), base +-48 px along radial normal (0.9272, -0.3746) -->
+  <path d="M 258.9 765.1 A 358 358 0 0 0 843.9 377.9"
+        fill="none" stroke="url(#tk-kinetic-arc)" stroke-width="36" stroke-linecap="round"/>
+  <polygon points="808.7,290.7 888.4,359.9 799.4,395.9" fill="#fde047"/>
+</svg>

@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rust-crates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Run pure-Rust workspace unit tests
+        run: cargo test --workspace --exclude thermokin-py --exclude thermokin-pyeql-py --exclude tk-pyutil
+
+  math-and-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install scientific Python stack
+        run: python -m pip install --upgrade pip && pip install numpy scipy
+      - name: Run 24 first-principles math & physics checks
+        run: python scripts/verify_math.py
+      - name: Verify deterministic SVG generator runs cleanly
+        run: python scripts/gen_charts.py && git diff --exit-code docs/assets/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+      - name: Install MathJax linter dependencies
+        working-directory: scripts
+        run: npm ci
+      - name: Check MathJax syntax & display widths across all Markdown docs
+        run: node scripts/check_math.mjs README.md README.zh-CN.md docs/MATH_AND_PHYSICS.md docs/MATH_AND_PHYSICS.zh-CN.md
